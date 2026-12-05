@@ -1,0 +1,15 @@
+---
+description: Constraints for the Let's Shop Playwright TypeScript suite
+globs: "{src,tests}/**/*.ts"
+alwaysApply: false
+---
+
+# Let's Shop suite
+
+- Specs import `test` and `expect` from `src/fixtures/test.ts`.
+- UI specs call page actions. Locators live in `src/pages/repository`. Page classes do not call `expect`.
+- Accounts and visible strings come from `src/config/env.ts` and `src/data/shopper.ts`. Do not hardcode a password.
+- Do not add `waitForTimeout` or `test.only`.
+- The UI project stays at one worker. The shopper cart is shared on the server.
+- Happy-path API methods throw when the status is wrong. Negative tests use `attemptLogin` and `attemptCreateOrder`.
+- New journeys follow `docs/qa-project-context.md`, `docs/test-strategy.md`, and `docs/agent-architecture.md`. Draft scenarios and wait for approval before adding a spec.

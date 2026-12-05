@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "node .cursor/hooks/guard-secrets.mjs",
+        "failClosed": true
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "node .cursor/hooks/suite-guard.mjs"
+      }
+    ]
+  }
+}

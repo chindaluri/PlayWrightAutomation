@@ -8,6 +8,10 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      ECOM_PASS_ARTIFACTS: off
+      ECOM_USER_EMAIL: ${{ secrets.ECOM_USER_EMAIL }}
+      ECOM_USER_PASSWORD: ${{ secrets.ECOM_USER_PASSWORD }}
     steps:
     - uses: actions/checkout@v5
     - uses: actions/setup-node@v5
@@ -15,15 +19,17 @@ jobs:
         node-version: lts/*
     - name: Install dependencies
       run: npm ci
-
-    - name: Azure Login
-      uses: azure/login@v2
-      with:
-        creds: ${{ secrets.AZURE_CREDENTIALS }}
-    - name: Run Playwright tests
-      env:
-        PLAYWRIGHT_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
-      run: npx playwright test --config=playwright.service.config.js --workers=4
+    - name: Install Playwright browser
+      run: npx playwright install --with-deps chromium
+    - name: Static gates
+      run: npm run gates
+    - name: Typecheck
+      run: npm run typecheck
+    - name: Run TypeScript tests
+      run: npm test
+    - name: Flake rate
+      if: always()
+      run: npm run quality
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:

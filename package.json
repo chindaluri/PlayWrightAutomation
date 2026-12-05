@@ -1,27 +1,23 @@
 {
   "name": "PlayWrightAutomation",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Playwright TypeScript suite for Let's Shop",
   "scripts": {
-    "regression": "npx playwright test",
-    "webTests": "npx playwright test --grep @Web",
-    "APITests": "npx playwright test --grep @API",
-    "SafariNewConfig": "npx playwright test --config playwright.config1.js --project=safari"
+    "test": "playwright test --config=playwright.config.ts",
+    "test:ui": "playwright test --config=playwright.config.ts --project=ui",
+    "test:api": "playwright test --config=playwright.config.ts --project=api",
+    "typecheck": "tsc --noEmit",
+    "gates": "node scripts/suite-gates.mjs",
+    "show-report": "playwright show-report",
+    "triage": "node scripts/triage-report.mjs",
+    "quality": "node scripts/quality-snapshot.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@azure/identity": "^4.13.1",
-    "@azure/playwright": "^1.1.3",
-    "@cucumber/cucumber": "*",
-    "@playwright/test": "^1.59.1",
-    "@zerostep/playwright": "^0.1.5",
-    "allure-playwright": "^2.0.0-beta.15",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
     "typescript": "^5.4.5"
-  },
-  "dependencies": {
-    "exceljs": "^4.4.0"
   }
 }

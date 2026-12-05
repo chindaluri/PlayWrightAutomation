@@ -2,7 +2,14 @@ node_modules/
 allure-report/
 allure-results/
 playwright-report/
+.playwright-cli/
+.DS_Store
+blob-report/
 test-results/
 *.png
 state.json
 temp_explore.js
+.env
+src/data/account.json
+.playwright-mcp/
+findings/
