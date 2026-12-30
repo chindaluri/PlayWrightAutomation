@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "policies": [
+    { "id": "no-selectors-in-ui-specs", "enabled": true, "severity": "must-fix" },
+    { "id": "no-assertions-in-page-objects", "enabled": true, "severity": "must-fix" },
+    { "id": "no-hidden-tests", "enabled": true, "severity": "must-fix" },
+    { "id": "no-sleeps", "enabled": true, "severity": "must-fix" },
+    { "id": "no-hardcoded-secrets", "enabled": true, "severity": "must-fix" },
+    { "id": "shared-cart-one-worker", "enabled": true, "severity": "must-fix" },
+    { "id": "approved-scenarios-only", "enabled": true, "severity": "must-fix" },
+    { "id": "no-assertion-deletion", "enabled": true, "severity": "must-fix" },
+    { "id": "product-defect-human-confirmation", "enabled": true, "severity": "must-fix" }
+  ]
+}

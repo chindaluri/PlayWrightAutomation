@@ -6,8 +6,8 @@ TypeScript end-to-end and API tests for the public Let's Shop client. The produc
 |---|---|
 | Client | https://rahulshettyacademy.com/client |
 | API | https://rahulshettyacademy.com/api/ecom |
-| UI tests | 12, in `tests/ui` |
-| API tests | 8, in `tests/api` |
+| UI tests | 13, in `tests/ui` |
+| API tests | 9, in `tests/api` |
 | Browser | Desktop Chrome |
 | Workers | 1. The shopper cart is stored on the server |
 
@@ -33,8 +33,16 @@ Set `ECOM_USER_PASSWORD` in `.env`. The email and product name fall back to `src
 
 | Command | What it does |
 |---|---|
-| `npm run gates` | Static rules: no selectors in UI specs, no `expect` in page classes, no sleeps, no `test.only`, no hardcoded password |
+| `npm run gates` | Static rules, plus documented UI/API test-count consistency checks |
 | `npm run typecheck` | `tsc --noEmit` |
+| `npm run contracts:validate` | Validates the 20-role AI skill/agent contract registry |
+| `npm run agent:schemas` | Validates agent platform JSON artifacts against JSON schemas |
+| `npm run review:agents -- --strict` | Reviews skill/agent inventory and contract coverage |
+| `npm run agent:validate` | Validates approval, run, workflow, policy, permission, and rollout state |
+| `npm run agent:evaluate` | Compares benchmark result artifacts against the benchmark and promotion thresholds |
+| `npm run agent:observe` | Reports approval, run, workflow, and readiness counts |
+| `npm run agent:security` | Checks agent-platform state for configured forbidden credential patterns |
+| `npm run agent:verify-audit` | Verifies the local hash-chain audit log |
 | `npm run test:ui` | Browser project |
 | `npm run test:api` | API project |
 | `npm test` | Both projects |
@@ -63,7 +71,22 @@ The full walk-through is [docs/presentation.md](docs/presentation.md). The agent
 
 ## CI
 
-`.github/workflows/playwright.yml` runs on push and pull request to `main` and `master`: gates, typecheck, `npm test`, then `npm run quality`. The job needs the `ECOM_USER_PASSWORD` secret. A retry that passes still counts as a flake and fails the quality step. The HTML report is kept for 30 days.
+`.github/workflows/playwright.yml` runs on push and pull request to `main` and `master`: gates, typecheck, agent contract/schema/review/platform checks, `npm test`, then `npm run quality`. The job needs the `ECOM_USER_PASSWORD` secret. A retry that passes still counts as a flake and fails the quality step. The HTML report is kept for 30 days.
+
+## Agentic QA control plane
+
+The repository includes a repository-local agent review/control-plane prototype under [.cursor/agent-review](/Users/mounika/Downloads/PlayWrightAutomation/.cursor/agent-review). It contains:
+
+- Typed contracts for 15 skills and 5 agents
+- JSON schemas for agent artifacts
+- Approval, run, workflow, policy, permission, benchmark, security, and rollout state
+- Benchmark cases and recorded result artifacts
+- Failure-routing and bounded-healing commands
+- Local hash-chained audit events
+
+This is a governed shadow-mode prototype. It is not a sandboxed autonomous agent runtime. Permission declarations, rollout settings, and hash-chain checks are not substitutes for runtime enforcement or externally immutable audit storage.
+
+Use the commands above to validate contracts and platform state. Agent benchmark results must come from an executed, versioned agent runtime before they can be treated as production promotion evidence.
 
 ## Out of the suite
 

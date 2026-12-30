@@ -16,6 +16,7 @@ In scope:
 - An anonymous shopper opening Orders.
 - The catalog names the dashboard shows: `ZARA COAT 3`, `ADIDAS ORIGINAL`, and `iphone 13 pro`. The phone name is the accessible heading, in that casing.
 - Add a catalog product, read the cart, place the order for India, and open that order from history. The UI does this for `ZARA COAT 3`, `iphone 13 pro`, and `ADIDAS ORIGINAL`.
+- Open a catalog product's detail contract and verify the selected product is returned.
 - Register a unique shopper, and show the empty registration errors.
 - Show the empty new-password errors. Saving a password is not submitted.
 - Apply an unknown coupon, keep the CSV control on the confirmation page, and delete that order.
@@ -66,11 +67,11 @@ There is no unit project in this repo. The pyramid for this suite is the one Mik
 | Level | What it proves | How many |
 |-------|----------------|----------|
 | API contract | Status and body for login and for rejected orders | 4 failure tests in `tests/api` |
-| API chain | Login, catalog, cart, create order, then read that order back | 4 happy-path tests in `tests/api` |
-| UI end to end | The shopper can see the result: catalog, errors, cart, confirmation, history, register, filter | 12 tests in `tests/ui` |
+| API chain | Login, catalog, product detail, cart, create order, then read that order back | 5 happy-path tests in `tests/api` |
+| UI end to end | The shopper can see the result: catalog, errors, cart, confirmation, history, register, filter | 13 tests in `tests/ui` |
 | Manual | Search, and saving a new password | The out-of-scope table |
 
-One UI test carries sign-in, the three catalog names, and sign-out. Login failures are separate tests. Four UI tests carry a purchase: `ZARA COAT 3` and `iphone 13 pro` from the catalog, `ADIDAS ORIGINAL` from its product page, and the unknown-coupon checkout that also uses the CSV control and deletes that order. Registration, the empty new-password form, and the electronics filter are their own tests. A browser test exists only when the shopper must see the result.
+A separate UI test verifies that each catalog card exposes View and Add To Cart. One UI test carries sign-in, the three catalog names, and sign-out. Login failures are separate tests. Four UI tests carry a purchase: `ZARA COAT 3` and `iphone 13 pro` from the catalog, `ADIDAS ORIGINAL` from its product page, and the unknown-coupon checkout that also uses the CSV control and deletes that order. Registration, the empty new-password form, and the electronics filter are their own tests. A browser test exists only when the shopper must see the result.
 
 ## Techniques
 
@@ -99,7 +100,7 @@ Stop when the host does not answer, or when a failure is a product defect. Do no
 
 ## Environment and data
 
-There is one environment: the public Let's Shop host. There is no separate staging stack in this repo. CI is `.github/workflows/playwright.yml` on `ubuntu-latest`. It runs `npm run gates`, typechecks, runs `npm test` with `ECOM_PASS_ARTIFACTS=off`, then `npm run quality`. A flake rate above 0% fails the job. The HTML report is uploaded for 30 days. The shopper password in CI comes from the `ECOM_USER_PASSWORD` repository secret.
+There is one environment: the public Let's Shop host. There is no separate staging stack in this repo. CI is `.github/workflows/playwright.yml` on `ubuntu-latest`. It runs static gates, typechecking, agent contract/schema/review/platform checks, `npm test` with `ECOM_PASS_ARTIFACTS=off`, and `npm run quality`. A flake rate above 0% fails the job. The HTML report is uploaded for 30 days. The shopper password in CI comes from the `ECOM_USER_PASSWORD` repository secret.
 
 Passing tests record a trace locally. UI tests also record a screenshot and a video. Failures always keep those artifacts. `ECOM_PASS_ARTIFACTS=off` keeps them for failures only. API tests have no page, so they do not produce a screenshot or video.
 

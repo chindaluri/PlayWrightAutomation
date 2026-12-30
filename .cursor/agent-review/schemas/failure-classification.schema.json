@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lets-shop.local/schemas/failure-classification.schema.json",
+  "title": "Failure Classification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["test", "classification", "evidence", "nextStep"],
+  "properties": {
+    "test": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "enum": ["flake", "environment", "test defect", "product defect"]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "nextStep": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

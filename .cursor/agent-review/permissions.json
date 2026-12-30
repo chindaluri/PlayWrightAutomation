@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "roles": {
+    "test-designer": { "read": ["docs", "tests", "src/data"], "write": [], "commands": [], "network": [] },
+    "test-reviewer": { "read": ["docs", "tests", "src", "scripts"], "write": [], "commands": [], "network": [] },
+    "quality-verifier": { "read": ["docs", "test-results", "playwright-report"], "write": [], "commands": ["npm run gates", "npm run typecheck", "npm test", "npm run quality"], "network": ["localhost"] },
+    "failure-analyst": { "read": ["test-results", "playwright-report", "tests"], "write": [], "commands": ["npm run triage", "npm run quality"], "network": [] },
+    "suite-healer": { "read": ["tests", "src/pages", "src/api"], "write": ["tests", "src/pages", "src/api"], "commands": ["npx playwright test"], "network": ["localhost"] },
+    "derive-tests": { "read": ["docs", "tests", "src"], "write": ["tests", "src/pages", "src/api"], "commands": ["npm run typecheck", "npx playwright test"], "network": ["localhost"] },
+    "explore-journey": { "read": ["docs"], "write": ["findings"], "commands": [], "network": ["https://rahulshettyacademy.com"] }
+  }
+}

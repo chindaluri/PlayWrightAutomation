@@ -42,7 +42,7 @@ This repo is the test suite. The client is an Angular app. The API is REST under
 - **Framework:** Playwright
 - **Config:** `playwright.config.ts`, project `ui`
 - **Directory:** `tests/ui`
-- **Count:** 12 tests
+- **Count:** 13 tests
 - **Specs:** `login.spec.ts`, `place-order.spec.ts`, `register.spec.ts`, `password.spec.ts`, `filters.spec.ts`
 
 ### Unit / component
@@ -54,7 +54,7 @@ None. The product source is not in this repo.
 - **Framework:** Playwright `APIRequestContext` through `src/api/client.ts`
 - **Config:** `playwright.config.ts`, project `api`
 - **Directory:** `tests/api`
-- **Count:** 8 tests
+- **Count:** 9 tests
 - **Specs:** `login.spec.ts`, `orders.spec.ts`
 - Happy-path methods throw when the status is wrong. Negative tests use `attemptLogin` and `attemptCreateOrder`.
 
@@ -72,7 +72,8 @@ None.
 - **Config:** `.github/workflows/playwright.yml`
 - **When:** push and pull request to `main` or `master`
 - **Runner:** `ubuntu-latest`, job timeout 60 minutes
-- **Steps:** `npm run gates`, `npm run typecheck`, `npm test` with `ECOM_PASS_ARTIFACTS=off`, then `npm run quality`
+- **Steps:** `npm run gates`, `npm run typecheck`, agent contract/schema/review/platform checks, `npm test` with `ECOM_PASS_ARTIFACTS=off`, then `npm run quality`
+- **Agent checks:** `npm run contracts:validate`, `npm run agent:schemas`, `npm run review:agents -- --strict`, `npm run agent:validate`, `npm run agent:evaluate`, `npm run agent:security`, and `npm run agent:verify-audit`
 - **Parallelism:** 1 worker. The shopper cart is stored on the server.
 - **Retries:** 1 in CI, 0 locally. A pass that appears only on retry is still a flake and fails `npm run quality`.
 - **Artifacts:** `playwright-report/` kept for 30 days. Failures keep a trace. UI failures also keep a screenshot and a video.
@@ -120,7 +121,7 @@ One public host. There is no staging stack and no local product server.
 
 - **Owner:** one engineer. Agents draft scenarios, reviews, and triage. A person approves a scenario before it becomes a spec and confirms a product defect before it is called a bug.
 - **Process:** risk-based. The loop is in `docs/agent-architecture.md`.
-- **Maturity:** growing. CI, gates, a strategy, and a page-object suite are in place. The product source, a second environment, and a performance suite are not.
+- **Maturity:** growing. CI, gates, a strategy, a page-object suite, typed agent contracts, schema validation, a benchmark structure, workflow state, and a shadow-mode agent control-plane prototype are in place. The product source, a second environment, a performance suite, a sandboxed agent runtime, runtime permission enforcement, signed approvals, and externally immutable audit storage are not.
 
 ## Conventions
 
@@ -133,7 +134,7 @@ One public host. There is no staging stack and no local product server.
 ### Selectors
 
 - **Strategy:** accessible roles and names in `src/pages/repository`
-- **Forbidden in UI specs:** `getByRole`, `getByText`, `locator`, `waitForTimeout`, `test.only`, `test.fixme`
+- **Forbidden in UI specs:** `getByRole`, `getByText`, `locator`, `waitForTimeout`, `test.only`, `test.fixme`, `test.skip`
 - **Forbidden in page classes:** `expect`
 
 ### Branching

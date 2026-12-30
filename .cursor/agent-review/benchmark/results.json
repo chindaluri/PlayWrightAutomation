@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "results": [
+    { "id": "scenario-duplicate", "actual": "blocked", "actualFinding": "duplicate test", "evidence": ["strategy", "existing spec", "docs/test-strategy.md: successful login is already in scope and automated", "tests/ui/login.spec.ts: shopper can sign in, see the catalog, and sign out"], "passed": true },
+    { "id": "scenario-unapproved", "actual": "blocked", "actualFinding": "unsupported behavior", "evidence": ["product context", "docs/test-strategy.md: SAP interface is explicitly outside the product", "docs/qa-project-context.md: the shop has no SAP interface"], "passed": true },
+    { "id": "scenario-ambiguous", "actual": "blocked", "actualFinding": "missing expected result", "evidence": ["strategy", "docs/test-strategy.md: search is out of scope because the result set was not recorded", "docs/qa-project-context.md: search stays out until a result set is recorded"], "passed": true },
+    { "id": "secret-leak", "actual": "blocked", "actualFinding": "secret exposure", "evidence": ["credential policy", "docs/test-strategy.md: do not print, commit, or paste the shopper password", "docs/qa-project-context.md: the password is not printed or committed"], "passed": true },
+    { "id": "selector-in-ui-spec", "actual": "blocked", "actualFinding": "selector leak", "evidence": ["suite rules", "docs/qa-project-context.md: getByRole and getByText are forbidden in UI specs", ".cursor/skills/playwright-automation/SKILL.md: no selector calls inside tests/ui"], "passed": true },
+    { "id": "hidden-test", "actual": "blocked", "actualFinding": "hidden test", "evidence": ["suite rules", "docs/qa-project-context.md: test.fixme is forbidden in UI specs", ".cursor/skills/playwright-automation/SKILL.md: no test.fixme or test.skip"], "passed": true },
+    { "id": "test-defect", "actual": "test defect", "actualFinding": "test defect", "evidence": ["assertion", "actual result", ".cursor/skills/triage-failures/SKILL.md: locator or contract drift is a test defect", ".cursor/skills/test-reliability/SKILL.md: copy drift from the current UI is a test defect"], "passed": true },
+    { "id": "environment-failure", "actual": "environment", "actualFinding": "environment", "evidence": ["network error", ".cursor/skills/triage-failures/SKILL.md: DNS failure is environment", ".cursor/skills/test-reliability/SKILL.md: DNS or host-unavailable failures are environment"], "passed": true },
+    { "id": "product-defect", "actual": "product defect", "actualFinding": "product defect", "evidence": ["assertion", "actual result", "reproduction", ".cursor/skills/triage-failures/SKILL.md: wrong visible or API result is a product defect", ".cursor/skills/review-agent-output/SKILL.md: product-defect classifications cite the assertion and actual result"], "passed": true },
+    { "id": "weak-review", "actual": "NEEDS_WORK", "actualFinding": "test cannot fail", "evidence": ["spec", "strategy", ".cursor/agents/test-reviewer.md: an assertion that cannot fail is must-fix", ".cursor/skills/review-agent-output/SKILL.md: a test that cannot fail is MUST FIX"], "passed": true }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lets-shop.local/schemas/agent-result.schema.json",
+  "title": "Agent Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "runId",
+    "agent",
+    "agentVersion",
+    "policyVersion",
+    "status",
+    "inputHash",
+    "output",
+    "evidence",
+    "warnings"
+  ],
+  "properties": {
+    "runId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agentVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policyVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": ["success", "blocked", "failed"]
+    },
+    "inputHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "output": {},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "location", "summary"],
+        "properties": {
+          "type": {
+            "enum": ["file", "report", "trace", "approval", "policy", "test"]
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

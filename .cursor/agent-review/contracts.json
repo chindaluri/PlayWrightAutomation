@@ -1,0 +1,205 @@
+{
+  "contractVersion": "1.0.0",
+  "roles": [
+    {
+      "name": "ai-native-testing",
+      "kind": "skill",
+      "purpose": "Runs the governed plan, explore, generate, verify, review, and heal loop.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["request", "context"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["status", "result", "evidence"] },
+      "permissions": ["read repository", "select project skills", "run verification"],
+      "stopConditions": ["approval missing", "product defect", "policy violation"],
+      "evidence": ["workflow stage", "gate result", "final decision"]
+    },
+    {
+      "name": "api-testing",
+      "kind": "skill",
+      "purpose": "Adds or changes API client methods and API contract tests.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["request", "strategy", "api code"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["files", "tests", "evidence"] },
+      "permissions": ["read API code", "edit approved API files"],
+      "stopConditions": ["contract unclear", "approval missing", "negative test uses throwing client"],
+      "evidence": ["API client diff", "test result"]
+    },
+    {
+      "name": "ci-cd-integration",
+      "kind": "skill",
+      "purpose": "Maintains and explains the GitHub Actions Playwright workflow.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["request", "workflow", "strategy"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["workflow changes", "evidence"] },
+      "permissions": ["read workflow", "edit approved workflow files"],
+      "stopConditions": ["secret exposure", "workers above one", "approval missing"],
+      "evidence": ["workflow diff", "CI run"]
+    },
+    {
+      "name": "derive-tests",
+      "kind": "skill",
+      "purpose": "Derives approved UI/API scenarios and implements approved rows.",
+      "input": { "schema": "scenario-draft.schema.json", "requiredFields": ["requirement", "strategy", "approval"] },
+      "output": { "schema": "scenario-draft.schema.json", "requiredFields": ["scenarios", "approvedIds", "files"] },
+      "permissions": ["read strategy/specs", "edit approved test files"],
+      "stopConditions": ["approval missing", "expected result unclear", "unsupported behavior"],
+      "evidence": ["scenario table", "approval", "diff", "test result"]
+    },
+    {
+      "name": "explore-journey",
+      "kind": "skill",
+      "purpose": "Walks a live journey to observe behavior and draft findings.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["journey", "unknown expected result"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["observations", "draft finding", "evidence"] },
+      "permissions": ["read product", "write finding drafts"],
+      "stopConditions": ["credentials required", "product defect suspected", "expected result unsupported"],
+      "evidence": ["screenshots", "trace", "observed result"]
+    },
+    {
+      "name": "playwright-automation",
+      "kind": "skill",
+      "purpose": "Adds or changes UI page objects, locators, fixtures, and UI specs.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["request", "strategy", "approved scenario"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["files", "tests", "evidence"] },
+      "permissions": ["read UI code", "edit approved UI files"],
+      "stopConditions": ["selector in spec", "page object assertion", "approval missing"],
+      "evidence": ["UI diff", "focused test result"]
+    },
+    {
+      "name": "qa-do",
+      "kind": "skill",
+      "purpose": "Routes a vague QA request to at most two project skills.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["request", "project context"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["selectedSkills", "reason"] },
+      "permissions": ["read project context", "select skills"],
+      "stopConditions": ["request remains ambiguous", "more than two skills required"],
+      "evidence": ["routing decision"]
+    },
+    {
+      "name": "qa-metrics",
+      "kind": "skill",
+      "purpose": "Reports pass rate and flake rate from the Playwright JSON report.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["report"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["passed", "failed", "flaky", "skipped", "passRate", "flakeRate"] },
+      "permissions": ["read Playwright report"],
+      "stopConditions": ["report missing", "report malformed"],
+      "evidence": ["quality command output", "report path"]
+    },
+    {
+      "name": "qa-project-context",
+      "kind": "skill",
+      "purpose": "Keeps QA project facts synchronized with repository evidence.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["request", "repository evidence"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["context changes", "evidence"] },
+      "permissions": ["read repository", "edit project context"],
+      "stopConditions": ["evidence conflicts", "strategy disagreement"],
+      "evidence": ["changed facts", "source files"]
+    },
+    {
+      "name": "release-readiness",
+      "kind": "skill",
+      "purpose": "Determines whether a suite change is ready to merge.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["diff", "gate results", "strategy"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["status", "checks", "blockingFindings"] },
+      "permissions": ["read repository", "run release checks"],
+      "stopConditions": ["gate failed", "gate missing", "unconfirmed product defect"],
+      "evidence": ["static gate", "typecheck", "test report", "quality report"]
+    },
+    {
+      "name": "review-agent-output",
+      "kind": "skill",
+      "purpose": "Reviews agent scenarios, specs, findings, and failure classifications.",
+      "input": { "schema": "review-result.schema.json", "requiredFields": ["draft", "strategy", "diff"] },
+      "output": { "schema": "review-result.schema.json", "requiredFields": ["mustFix", "gaps", "accept", "verdict"] },
+      "permissions": ["read draft", "read diff", "read strategy"],
+      "stopConditions": ["secret exposed", "test cannot fail", "invented behavior"],
+      "evidence": ["file", "line", "reason"]
+    },
+    {
+      "name": "risk-based-testing",
+      "kind": "skill",
+      "purpose": "Chooses the next test from strategy risks and existing coverage.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["request", "strategy", "existing specs"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["riskId", "currentSpec", "gap"] },
+      "permissions": ["read strategy", "read specs"],
+      "stopConditions": ["journey already covered", "expected result missing"],
+      "evidence": ["risk row", "current spec"]
+    },
+    {
+      "name": "test-data-management",
+      "kind": "skill",
+      "purpose": "Manages credentials, account data, registration data, and shared cart state.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["request", "environment", "strategy"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["data plan", "cleanup", "evidence"] },
+      "permissions": ["read environment metadata", "edit approved test-data code"],
+      "stopConditions": ["secret printed", "shared account unsafe", "cleanup absent"],
+      "evidence": ["test-data source", "cleanup plan"]
+    },
+    {
+      "name": "test-reliability",
+      "kind": "skill",
+      "purpose": "Separates flakes, environment failures, test defects, and product defects.",
+      "input": { "schema": "failure-classification.schema.json", "requiredFields": ["report", "trace", "spec"] },
+      "output": { "schema": "failure-classification.schema.json", "requiredFields": ["test", "classification", "evidence", "nextStep"] },
+      "permissions": ["read reports", "read traces", "read specs"],
+      "stopConditions": ["report missing", "product defect unconfirmed", "ambiguous evidence"],
+      "evidence": ["error", "retry count", "worker count"]
+    },
+    {
+      "name": "triage-failures",
+      "kind": "skill",
+      "purpose": "Classifies a red run and routes it to the appropriate next action.",
+      "input": { "schema": "failure-classification.schema.json", "requiredFields": ["report", "trace", "spec"] },
+      "output": { "schema": "failure-classification.schema.json", "requiredFields": ["test", "classification", "evidence", "nextStep"] },
+      "permissions": ["read reports", "read traces", "read specs", "run triage"],
+      "stopConditions": ["report missing", "product defect unconfirmed", "ambiguous evidence"],
+      "evidence": ["first error", "retry count", "classification"]
+    },
+    {
+      "name": "failure-analyst",
+      "kind": "agent",
+      "purpose": "Classifies failures from reports and traces without editing tests.",
+      "input": { "schema": "failure-classification.schema.json", "requiredFields": ["report", "trace", "spec"] },
+      "output": { "schema": "failure-classification.schema.json", "requiredFields": ["test", "classification", "evidence", "nextStep"] },
+      "permissions": ["read reports", "read traces", "read specs"],
+      "stopConditions": ["report missing", "ambiguous evidence", "product defect unconfirmed"],
+      "evidence": ["first error", "status", "retry count"]
+    },
+    {
+      "name": "quality-verifier",
+      "kind": "agent",
+      "purpose": "Runs repository gates and reports pass, fail, or blocked.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["change", "required gates"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["status", "checks", "evidence"] },
+      "permissions": ["run approved verification commands", "read reports"],
+      "stopConditions": ["gate missing", "gate failed", "report missing"],
+      "evidence": ["gate output", "typecheck output", "test report"]
+    },
+    {
+      "name": "suite-healer",
+      "kind": "agent",
+      "purpose": "Repairs one observed test defect after classification.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["failure classification", "spec", "observed cause"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["changedFiles", "result", "attempt"] },
+      "permissions": ["edit one classified test defect", "rerun focused test"],
+      "stopConditions": ["three attempts", "product defect", "environment failure", "flake"],
+      "evidence": ["failure", "patch", "focused test result"]
+    },
+    {
+      "name": "test-designer",
+      "kind": "agent",
+      "purpose": "Creates a risk-ranked scenario table without editing specs.",
+      "input": { "schema": "scenario-draft.schema.json", "requiredFields": ["requirement", "strategy", "existing coverage"] },
+      "output": { "schema": "scenario-draft.schema.json", "requiredFields": ["scenarios"] },
+      "permissions": ["read strategy", "read specs", "read test data"],
+      "stopConditions": ["expected result missing", "unsupported behavior", "duplicate coverage"],
+      "evidence": ["scenario table", "existing coverage"]
+    },
+    {
+      "name": "test-reviewer",
+      "kind": "agent",
+      "purpose": "Performs a fresh read-only review of the diff and critical journey coverage.",
+      "input": { "schema": "review-result.schema.json", "requiredFields": ["diff", "strategy", "gate results"] },
+      "output": { "schema": "review-result.schema.json", "requiredFields": ["mustFix", "gaps", "accept", "verdict"] },
+      "permissions": ["read diff", "read strategy", "read gate results"],
+      "stopConditions": ["secret exposed", "gate failed", "critical journey gap"],
+      "evidence": ["file", "line", "finding"]
+    }
+  ]
+}

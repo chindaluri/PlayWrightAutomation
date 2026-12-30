@@ -27,6 +27,32 @@ The loop follows Playwright's planner, generator, and healer ([Playwright Test A
 
 The parent skill is `.cursor/skills/ai-native-testing/SKILL.md`. Skills are the procedure. Agents are the separate pass. The parent keeps the decision to add a test or call something a defect.
 
+## Repository-local agent control plane
+
+The repository also contains a governed prototype under `.cursor/agent-review`:
+
+- 15 skills and 5 agents have typed registry contracts.
+- JSON schemas validate contract and platform artifacts.
+- Approval, run, workflow, policy, permission, benchmark, security, and rollout state is persisted locally.
+- Failure routing and bounded healing have repository commands.
+- A local hash-chained audit file records approval, run, and workflow events.
+- CI runs contract, schema, review, platform, benchmark, security, and audit checks.
+
+This prototype is currently in `shadow` mode. Permission declarations, rollout settings, and local audit hashes are not runtime enforcement or externally immutable audit storage. Real agent execution, sandboxed permissions, signed approvals, external audit storage, and production rollout remain out of the current runtime.
+
+Validation commands:
+
+```bash
+npm run contracts:validate
+npm run agent:schemas
+npm run review:agents -- --strict
+npm run agent:validate
+npm run agent:evaluate
+npm run agent:observe
+npm run agent:security
+npm run agent:verify-audit
+```
+
 ## Gates
 
 | Gate | Command | Pass evidence |
@@ -36,7 +62,7 @@ The parent skill is `.cursor/skills/ai-native-testing/SKILL.md`. Skills are the 
 | G3 tests | `npm run test:ui`, `npm run test:api`, or `npm test` | The requested project passed |
 | G4 triage | `npm run triage` and `npm run quality` | Used when G3 is red. Flake rate is reported, not treated as a pass |
 
-G1 checks the same rules as `.cursor/hooks/suite-guard.mjs`: no `waitForTimeout`, no `test.only`, no hardcoded password in a spec, no selectors in `tests/ui`, no `expect` in a page class. The secret hook blocks shell commands that print or stage credentials.
+G1 checks the same rules as `.cursor/hooks/suite-guard.mjs`: no `waitForTimeout`, no `test.only`, no `test.fixme`, no `test.skip`, no hardcoded password in a spec, no selectors in `tests/ui`, no `expect` in a page class. It also checks documented test counts. The secret hook blocks shell commands that print or stage credentials.
 
 ## What stays out
 

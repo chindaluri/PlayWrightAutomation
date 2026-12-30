@@ -1,9 +1,9 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { scanSuite } from './suite-rules.mjs';
+import { countDocumentationIssues, scanSuite } from './suite-rules.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const issues = scanSuite(root);
+const issues = [...scanSuite(root), ...countDocumentationIssues(root)];
 
 if (issues.length === 0) {
     process.stdout.write('G1 static suite rules: PASS\n');

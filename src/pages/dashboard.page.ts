@@ -20,6 +20,14 @@ export class DashboardPage extends AppShell {
         return this.locators.product(productName).first().isVisible();
     }
 
+    async showsViewAction(productName: string): Promise<boolean> {
+        return this.locators.view(productName).isVisible();
+    }
+
+    async showsAddToCartAction(productName: string): Promise<boolean> {
+        return this.locators.addToCart(productName).isVisible();
+    }
+
     async selectCategory(name: string): Promise<void> {
         await this.locators.category(name).check();
     }

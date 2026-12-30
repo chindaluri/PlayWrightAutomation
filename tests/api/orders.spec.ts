@@ -11,6 +11,20 @@ test.describe('Orders API', { tag: '@API' }, () => {
         }
     });
 
+    test('product detail returns the selected catalog product', async ({ apiClient, authSession }) => {
+        const products = await apiClient.getProducts(authSession.token);
+        const product = products.data.find(item => item.productName === shopper.productName);
+        expect(product, `Catalog is missing ${shopper.productName}`).toBeTruthy();
+        if (!product) {
+            throw new Error(`Catalog is missing ${shopper.productName}`);
+        }
+
+        const details = await apiClient.getProductDetails(authSession.token, product._id);
+        expect(details.data._id).toBe(product._id);
+        expect(details.data.productName).toBe(product.productName);
+        expect(details.data.productPrice).toBe(product.productPrice);
+    });
+
     test('shopper can add the catalog product and read it from the cart', async ({ apiClient, authSession }) => {
         const catalog = await apiClient.getProducts(authSession.token);
         const product = catalog.data.find(item => item.productName === shopper.productName);

@@ -8,12 +8,15 @@ Develop tests against the live shop. This repo is only the suite. A new test sta
 
 | | |
 |---|---|
-| UI tests | 12 |
-| API tests | 8 |
+| UI tests | 13 |
+| API tests | 9 |
 | Workers | 1 |
 | Flake-rate goal | 0% |
+| Agent roles | 15 skills and 5 agents |
 
 A person approves the scenario first. Draft the table. Wait until the named rows are approved. Then edit specs. Agents do not add a journey on their own.
+
+Before agent-related changes are merged, run `npm run contracts:validate`, `npm run agent:schemas`, `npm run review:agents -- --strict`, `npm run agent:validate`, `npm run agent:evaluate`, `npm run agent:security`, and `npm run agent:verify-audit`.
 
 Client https://rahulshettyacademy.com/client. API https://rahulshettyacademy.com/api/ecom. Coverage authority [test-strategy.md](test-strategy.md).
 

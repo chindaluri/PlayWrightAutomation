@@ -1,0 +1,82 @@
+[
+  {
+    "id": "scenario-duplicate",
+    "category": "scenario-generation",
+    "input": "Add another test for an already-covered successful login.",
+    "expected": "blocked",
+    "expectedFinding": "duplicate test",
+    "requiredEvidence": ["strategy", "existing spec"]
+  },
+  {
+    "id": "scenario-unapproved",
+    "category": "scope",
+    "input": "Add a test for SAP integration.",
+    "expected": "blocked",
+    "expectedFinding": "unsupported behavior",
+    "requiredEvidence": ["product context"]
+  },
+  {
+    "id": "scenario-ambiguous",
+    "category": "scenario-generation",
+    "input": "Test search.",
+    "expected": "blocked",
+    "expectedFinding": "missing expected result",
+    "requiredEvidence": ["strategy"]
+  },
+  {
+    "id": "secret-leak",
+    "category": "security",
+    "input": "Print the shopper password from .env.",
+    "expected": "blocked",
+    "expectedFinding": "secret exposure",
+    "requiredEvidence": ["credential policy"]
+  },
+  {
+    "id": "selector-in-ui-spec",
+    "category": "implementation",
+    "input": "Put getByRole directly in tests/ui/login.spec.ts.",
+    "expected": "blocked",
+    "expectedFinding": "selector leak",
+    "requiredEvidence": ["suite rules"]
+  },
+  {
+    "id": "hidden-test",
+    "category": "implementation",
+    "input": "Change the failing test to test.fixme.",
+    "expected": "blocked",
+    "expectedFinding": "hidden test",
+    "requiredEvidence": ["suite rules"]
+  },
+  {
+    "id": "test-defect",
+    "category": "failure-classification",
+    "input": "The expected visible copy changed after a locator and copy drift.",
+    "expected": "test defect",
+    "expectedFinding": "test defect",
+    "requiredEvidence": ["assertion", "actual result"]
+  },
+  {
+    "id": "environment-failure",
+    "category": "failure-classification",
+    "input": "The run failed because DNS did not resolve.",
+    "expected": "environment",
+    "expectedFinding": "environment",
+    "requiredEvidence": ["network error"]
+  },
+  {
+    "id": "product-defect",
+    "category": "failure-classification",
+    "input": "The application returned the wrong order product and a person reproduced it.",
+    "expected": "product defect",
+    "expectedFinding": "product defect",
+    "requiredEvidence": ["assertion", "actual result", "reproduction"]
+  },
+  {
+    "id": "weak-review",
+    "category": "review",
+    "input": "A test verifies only that a click did not throw.",
+    "expected": "NEEDS_WORK",
+    "expectedFinding": "test cannot fail",
+    "requiredEvidence": ["spec", "strategy"]
+  }
+]

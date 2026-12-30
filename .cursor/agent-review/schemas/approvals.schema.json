@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approval Ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "approvals"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["approvalId", "requirementId", "scenarioIds", "approvedBy", "approvedAt", "sourceCommit", "policyVersion", "approvalHash"],
+        "properties": {
+          "approvalId": { "type": "string", "minLength": 1 },
+          "requirementId": { "type": "string", "minLength": 1 },
+          "scenarioIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+          "approvedBy": { "type": "string", "minLength": 1 },
+          "approvedAt": { "type": "string", "format": "date-time" },
+          "sourceCommit": { "type": "string", "minLength": 1 },
+          "policyVersion": { "type": "string", "minLength": 1 },
+          "approvalHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+        }
+      }
+    }
+  }
+}

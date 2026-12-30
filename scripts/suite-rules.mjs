@@ -17,6 +17,9 @@ export function issuesInFile(file, text) {
     if (/\b(test|it)\.only\s*\(/.test(text)) {
         issues.push(`${file}: remove test.only before the suite is shared.`);
     }
+    if (/\b(test|it)\.(fixme|skip)\s*\(/.test(text)) {
+        issues.push(`${file}: remove test.fixme/test.skip. A test must not be hidden from the suite.`);
+    }
     if (anySpec.test(file) && /password\s*[:=]\s*['"][^'"]+['"]/.test(text)) {
         issues.push(`${file}: do not hardcode a password. Use shopper from src/data/shopper.ts.`);
     }
@@ -26,6 +29,65 @@ export function issuesInFile(file, text) {
     if (pageClass.test(file) && /\bexpect\s*\(/.test(text)) {
         issues.push(`${file}: page objects must not assert. Return the value and assert in the spec.`);
     }
+    return issues;
+}
+
+function countTestCalls(text) {
+    return [...text.matchAll(/\btest\s*\(/g)].length;
+}
+
+export function countProjectTests(root) {
+    const counts = { ui: 0, api: 0 };
+    for (const project of Object.keys(counts)) {
+        const dir = path.join(root, 'tests', project);
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+            if (!entry.isFile() || !entry.name.endsWith('.spec.ts')) {
+                continue;
+            }
+            counts[project] += countTestCalls(fs.readFileSync(path.join(dir, entry.name), 'utf8'));
+        }
+    }
+    return counts;
+}
+
+function expectCount(issues, file, label, actual, expected) {
+    if (actual !== expected) {
+        issues.push(`${file}: ${label} documents ${expected}, but the suite contains ${actual}.`);
+    }
+}
+
+export function countDocumentationIssues(root) {
+    const issues = [];
+    const counts = countProjectTests(root);
+    const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
+
+    const readme = read('README.md');
+    expectCount(issues, 'README.md', 'UI test count',
+        counts.ui, Number(readme.match(/\|\s*UI tests\s*\|\s*(\d+)/)?.[1]));
+    expectCount(issues, 'README.md', 'API test count',
+        counts.api, Number(readme.match(/\|\s*API tests\s*\|\s*(\d+)/)?.[1]));
+
+    for (const relative of ['docs/lets-shop-framework.md', 'docs/lets-shop-test-development.md']) {
+        const text = read(relative);
+        expectCount(issues, relative, 'UI test count',
+            counts.ui, Number(text.match(/\|\s*UI tests\s*\|\s*(\d+)/)?.[1]));
+        expectCount(issues, relative, 'API test count',
+            counts.api, Number(text.match(/\|\s*API tests\s*\|\s*(\d+)/)?.[1]));
+    }
+
+    const context = read('docs/qa-project-context.md');
+    const contextUi = Number(context.match(/\*\*Count:\*\*\s*(\d+)\s*tests[\s\S]*?### API/)?.[1]);
+    const contextApi = Number(context.match(/### API[\s\S]*?\*\*Count:\*\*\s*(\d+)\s*tests/)?.[1]);
+    expectCount(issues, 'docs/qa-project-context.md', 'UI test count', counts.ui, contextUi);
+    expectCount(issues, 'docs/qa-project-context.md', 'API test count', counts.api, contextApi);
+
+    const strategy = read('docs/test-strategy.md');
+    const strategyUi = Number(strategy.match(/\|\s*UI end to end\s*\|[^|]*\|\s*(\d+)\s*tests/)?.[1]);
+    const strategyApiContract = Number(strategy.match(/\|\s*API contract\s*\|[^|]*\|\s*(\d+)\s*failure tests/)?.[1]);
+    const strategyApiChain = Number(strategy.match(/\|\s*API chain\s*\|[^|]*\|\s*(\d+)\s*happy-path tests/)?.[1]);
+    expectCount(issues, 'docs/test-strategy.md', 'UI test count', counts.ui, strategyUi);
+    expectCount(issues, 'docs/test-strategy.md', 'API test count', counts.api, strategyApiContract + strategyApiChain);
+
     return issues;
 }
 

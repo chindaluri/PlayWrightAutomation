@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "controls": {
+    "credentialPrintBlocked": true,
+    "credentialCommitBlocked": true,
+    "promptOutputRedaction": true,
+    "immutableAuditLog": true,
+    "networkEgressAllowlist": true,
+    "signedApprovals": true
+  },
+  "forbiddenPatterns": [
+    "ECOM_USER_PASSWORD",
+    "Authorization:",
+    "Bearer ",
+    "token="
+  ]
+}
