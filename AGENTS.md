@@ -19,6 +19,23 @@ Read these files before planning or changing tests:
 
 When project context and strategy disagree, the strategy wins.
 
+## Git and pull request conventions
+
+- Use short, descriptive branch names with a category and kebab-case description, for example `feat/order-history-api`, `fix/login-selector`, `test/registration-errors`, or `docs/git-pr-guidelines`.
+- Keep branch names lowercase; do not include personal names, ticket numbers alone, or sensitive account data.
+- Use Conventional Commit-style subjects: `type: short imperative summary`. Common types are `feat`, `fix`, `test`, `docs`, `refactor`, `chore`, and `ci`.
+- Keep commits focused and atomic. Explain the why in the body when the change is not self-evident; do not include credentials, tokens, or generated reports.
+- PR titles should use the same conventional style as commits and describe the completed change, for example `test: cover order history read-back`.
+- PR descriptions must include:
+  - A concise summary of the change and its motivation.
+  - The scenarios or requirements covered, with issue or ticket links when applicable.
+  - Validation performed, including the exact commands run and their results.
+  - Any environment, shared-cart, flaky-host, or credentials-related risks.
+  - Screenshots or videos only when they add evidence; never include passwords, tokens, or shopper account data.
+- Link the PR to a related issue or ticket when one exists, and mention follow-up work separately rather than hiding it in the main change.
+- Keep PRs small enough to review. Do not mix unrelated refactors, test changes, and cleanup unless they are required for the change.
+- Before requesting review, confirm the diff has no secrets, generated reports, or unrelated files and that `git diff --check` passes.
+
 ## Architecture
 
 - `tests/ui/` — UI specs and assertions
