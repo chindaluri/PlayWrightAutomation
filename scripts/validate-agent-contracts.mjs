@@ -33,9 +33,9 @@ for (const kind of ['skill', 'agent']) {
     }
 }
 
-const names = contracts.roles.map(role => role.name);
-for (const name of new Set(names.filter((name, index) => names.indexOf(name) !== index))) {
-    issues.push(`duplicate contract role: ${name}`);
+const roleKeys = contracts.roles.map(role => `${role.kind}:${role.name}`);
+for (const key of new Set(roleKeys.filter((key, index) => roleKeys.indexOf(key) !== index))) {
+    issues.push(`duplicate contract role: ${key}`);
 }
 
 for (const role of contracts.roles) {

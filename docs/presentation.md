@@ -80,7 +80,7 @@ Skills are the procedures. They live in `.cursor/skills`. A vague request starts
 
 Agents are a separate pass. They do not grade work they just wrote. Files are in `.cursor/agents`.
 
-The repository-local prototype in `.cursor/agent-review` adds typed contracts for 15 skills and 5 agents, JSON schema validation, approval/run/workflow state, benchmark artifacts, failure-routing commands, and a local hash-chained audit. It remains in shadow mode and does not yet enforce permissions or provide externally immutable audit storage.
+The repository-local prototype in `.cursor/agent-review` adds typed contracts for 16 skills and 6 agents, JSON schema validation, approval/run/workflow state, benchmark artifacts, failure-routing commands, and a local hash-chained audit. It remains in shadow mode and does not yet enforce permissions or provide externally immutable audit storage.
 
 | Agent | Role | May edit | Returns |
 |---|---|---|---|

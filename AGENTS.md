@@ -127,6 +127,7 @@ git diff --check
 - CI: GitHub Actions on `main` and `master`
 - Flake target: 0%
 - Agent roles: 15 skills and 5 agents
+- Orchestrator roles: 16 skills and 6 agents
 - Agent control plane: shadow-mode repository prototype
 
 The agent control plane is not a sandboxed autonomous runtime. Permission declarations, rollout settings, and local hash-chain checks do not replace runtime enforcement or externally immutable audit storage.
