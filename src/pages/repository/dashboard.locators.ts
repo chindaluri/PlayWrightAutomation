@@ -1,4 +1,5 @@
 import { Page } from '@playwright/test';
+import { copy } from '../../data/shopper';
 
 export function dashboardLocators(page: Page) {
     return {
@@ -19,7 +20,7 @@ export function dashboardLocators(page: Page) {
             return page.getByText(name, { exact: true }).locator('..').getByRole('checkbox');
         },
         results: page.getByText(/Showing \d+ results/),
-        addedToCart: page.locator('#toast-container'),
+        addedToCart: page.locator('#toast-container').filter({ hasText: copy.productAdded }),
         addToCartButtons: page.getByRole('button', { name: /Add To Cart/ }),
     };
 }
