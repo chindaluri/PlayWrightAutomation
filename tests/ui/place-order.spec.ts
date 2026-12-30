@@ -23,7 +23,11 @@ async function orderFromCart(dashboard: DashboardPage, productName: string): Pro
 }
 
 test.describe('Checkout', { tag: '@Web' }, () => {
-    test(`shopper can order ${shopper.productName} and open it from order history`, async ({ dashboard }) => {
+    test(`shopper can order ${shopper.productName} and open it from order history`, async ({ loginPage }) => {
+        await loginPage.open();
+        const dashboard = await loginPage.signIn(shopper.email, shopper.password);
+
+        expect(await dashboard.showsProduct(shopper.productName)).toBe(true);
         await dashboard.addToCart(shopper.productName);
         expect(await dashboard.addedToCartMessage()).toContain(copy.productAdded);
         await orderFromCart(dashboard, shopper.productName);
