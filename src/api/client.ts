@@ -9,6 +9,7 @@ import {
     LoginResponse,
     OrderDetailsResponse,
     OrdersResponse,
+    ProductDetailsResponse,
     ProductsResponse,
 } from './types';
 
@@ -30,6 +31,15 @@ export class ApiClient {
             this.request.post(this.url('/api/ecom/product/get-all-products'), {
                 headers: this.authHeaders(token),
                 data: {},
+            }),
+            200,
+        );
+    }
+
+    getProductDetails(token: string, productId: string): Promise<ProductDetailsResponse> {
+        return this.requireStatus<ProductDetailsResponse>(
+            this.request.get(this.url(`/api/ecom/product/get-product-detail/${encodeURIComponent(productId)}`), {
+                headers: this.authHeaders(token),
             }),
             200,
         );

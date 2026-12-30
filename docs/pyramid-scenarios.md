@@ -38,7 +38,7 @@ Checkout also showed a prefilled card field, an expiry month, an expiry day, `Ap
 | --- | --- | --- | --- | --- | --- |
 | INT-01 | Login, catalog, create order, read it back | Critical | happy | `POST /api/ecom/order/create-order` returns 201, then `GET /api/ecom/order/get-orders-details` returns 200 | `tests/api/orders.spec.ts` |
 | INT-02 | Login, add to cart, read the cart | High | happy | `POST /api/ecom/user/add-to-cart` returns 200, then `GET /api/ecom/user/get-cart-products/{userId}` returns 200 | `tests/api/orders.spec.ts` |
-| INT-03 | Open checkout loads the product | Medium | happy | `GET /api/ecom/product/get-product-detail/{productId}` returns 200 | not covered |
+| INT-03 | Open checkout loads the product | Medium | happy | `GET /api/ecom/product/get-product-detail/{productId}` returns 200 | `tests/api/orders.spec.ts` |
 
 ## API contract
 
@@ -88,5 +88,5 @@ On this walk, register, password reset, filters, search, coupon, CSV download, a
 
 ## Approval
 
-The approved rows are in `docs/test-strategy.md`. Register, the empty new-password form, the electronics filter, the unknown coupon, the CSV control, and delete of that order are in the suite. Saving a new password and search stay out. Continue Shopping, Go Back to Shop, Go Back to Cart, the cart-count API, and the product-detail API are still not covered.
+The approved rows are in `docs/test-strategy.md`. Register, the empty new-password form, the electronics filter, the unknown coupon, the CSV control, delete of that order, and the product-detail API are in the suite. Saving a new password and search stay out. Continue Shopping, Go Back to Shop, Go Back to Cart, and the cart-count API are still not covered.
 

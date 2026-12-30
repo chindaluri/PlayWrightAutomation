@@ -8,8 +8,8 @@ Develop tests against the live shop. This repo is only the suite. A new test sta
 
 | | |
 |---|---|
-| UI tests | 12 |
-| API tests | 8 |
+| UI tests | 13 |
+| API tests | 9 |
 | Workers | 1 |
 | Flake-rate goal | 0% |
 

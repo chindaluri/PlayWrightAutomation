@@ -42,7 +42,7 @@ This repo is the test suite. The client is an Angular app. The API is REST under
 - **Framework:** Playwright
 - **Config:** `playwright.config.ts`, project `ui`
 - **Directory:** `tests/ui`
-- **Count:** 12 tests
+- **Count:** 13 tests
 - **Specs:** `login.spec.ts`, `place-order.spec.ts`, `register.spec.ts`, `password.spec.ts`, `filters.spec.ts`
 
 ### Unit / component
@@ -54,7 +54,7 @@ None. The product source is not in this repo.
 - **Framework:** Playwright `APIRequestContext` through `src/api/client.ts`
 - **Config:** `playwright.config.ts`, project `api`
 - **Directory:** `tests/api`
-- **Count:** 8 tests
+- **Count:** 9 tests
 - **Specs:** `login.spec.ts`, `orders.spec.ts`
 - Happy-path methods throw when the status is wrong. Negative tests use `attemptLogin` and `attemptCreateOrder`.
 

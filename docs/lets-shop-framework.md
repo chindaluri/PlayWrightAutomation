@@ -8,8 +8,8 @@ One TypeScript suite for the shop. Specs assert. Page classes act. Locators stay
 
 | | |
 |---|---|
-| UI tests | 12 |
-| API tests | 8 |
+| UI tests | 13 |
+| API tests | 9 |
 | Workers | 1 |
 | Flake-rate target | 0% |
 

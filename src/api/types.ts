@@ -16,6 +16,11 @@ export type ProductsResponse = {
     message: string;
 };
 
+export type ProductDetailsResponse = {
+    data: Product;
+    message: string;
+};
+
 export type CreateOrderResponse = {
     orders: string[];
     productOrderId: string[];
