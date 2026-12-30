@@ -12,8 +12,11 @@ One TypeScript suite for the shop. Specs assert. Page classes act. Locators stay
 | API tests | 9 |
 | Workers | 1 |
 | Flake-rate target | 0% |
+| Agent roles | 15 skills and 5 agents |
 
 This shopper's cart is stored on the server. A second worker empties it, so the suite runs one test at a time.
+
+The repository-local agent control plane is in `.cursor/agent-review`. It provides typed contracts, JSON schemas, approval/run/workflow state, benchmark artifacts, failure routing, bounded-healing checks, and local audit evidence. It is a shadow-mode prototype, not an enforced sandboxed agent runtime.
 
 ## 2. How a run moves
 

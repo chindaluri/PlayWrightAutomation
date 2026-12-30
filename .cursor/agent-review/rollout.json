@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0.0",
+  "mode": "shadow",
+  "allowedModes": ["shadow", "assisted", "controlled", "autonomous"],
+  "killSwitch": false,
+  "rollbackPolicyVersion": "1.0.0"
+}

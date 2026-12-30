@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Runs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "runs"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["runId", "agent", "policyVersion", "status", "inputHash", "startedAt", "evidence", "warnings"],
+        "properties": {
+          "runId": { "type": "string", "minLength": 1 },
+          "agent": { "type": "string", "minLength": 1 },
+          "approvalId": { "type": "string", "minLength": 1 },
+          "policyVersion": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["running", "completed", "blocked", "failed"] },
+          "inputHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+          "startedAt": { "type": "string", "format": "date-time" },
+          "finishedAt": { "type": "string", "format": "date-time" },
+          "outputHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+          "evidence": { "type": "array", "items": { "type": "object" } },
+          "warnings": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

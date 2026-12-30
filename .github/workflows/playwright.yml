@@ -25,6 +25,20 @@ jobs:
       run: npm run gates
     - name: Typecheck
       run: npm run typecheck
+    - name: Validate agent contracts
+      run: npm run contracts:validate
+    - name: Validate agent artifact schemas
+      run: npm run agent:schemas
+    - name: Review agent skills and agents
+      run: npm run review:agents -- --strict
+    - name: Validate agent platform
+      run: npm run agent:validate
+    - name: Evaluate agent benchmark
+      run: npm run agent:evaluate
+    - name: Audit agent security state
+      run: npm run agent:security
+    - name: Verify agent audit chain
+      run: npm run agent:verify-audit
     - name: Run TypeScript tests
       run: npm test
     - name: Flake rate

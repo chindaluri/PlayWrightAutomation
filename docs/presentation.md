@@ -58,6 +58,7 @@ This shop's cart belongs to one account on the server, so the runner uses one wo
 | `env.ts` | `ECOM_USER_EMAIL`, `ECOM_USER_PASSWORD`, base URL, pass-artifact flag | A committed password |
 | Gates | Static rules before the browser starts | A product verdict |
 | Strategy | Which journeys are in scope | The locator |
+| Agent control plane | Contracts, schemas, approvals, runs, workflows, benchmark state, and audit evidence | A sandboxed agent runtime |
 
 Happy-path client methods use `requireStatus`. Negative tests call `attemptLogin` or `attemptCreateOrder` and assert in the spec.
 
@@ -78,6 +79,8 @@ Skills are the procedures. They live in `.cursor/skills`. A vague request starts
 ## 5. Agents
 
 Agents are a separate pass. They do not grade work they just wrote. Files are in `.cursor/agents`.
+
+The repository-local prototype in `.cursor/agent-review` adds typed contracts for 15 skills and 5 agents, JSON schema validation, approval/run/workflow state, benchmark artifacts, failure-routing commands, and a local hash-chained audit. It remains in shadow mode and does not yet enforce permissions or provide externally immutable audit storage.
 
 | Agent | Role | May edit | Returns |
 |---|---|---|---|
@@ -121,9 +124,9 @@ The verifier runs these. The healer does not skip them.
 | G3 tests | `npm run test:ui`, `npm run test:api`, or `npm test` | The requested project passed |
 | G4 triage | `npm run triage` and `npm run quality` | Used when G3 is red. A flake rate above 0% is not a pass |
 
-G1 matches `.cursor/hooks/suite-guard.mjs`: no `waitForTimeout`, no `test.only`, no hardcoded password in a spec, no selectors in `tests/ui`, no `expect` in a page class. A second hook blocks shell commands that print or stage `.env` or `src/data/account.json`.
+G1 matches `.cursor/hooks/suite-guard.mjs`: no `waitForTimeout`, no `test.only`, no `test.fixme`, no `test.skip`, no hardcoded password in a spec, no selectors in `tests/ui`, no `expect` in a page class. It also validates documented test counts. A second hook blocks shell commands that print or stage `.env` or `src/data/account.json`.
 
-CI runs the same order on push and pull request to `main` and `master`, with `ECOM_PASS_ARTIFACTS=off`. `npm run quality` still runs when the test step failed. A green retry is a flake and fails the job.
+CI runs the same order on push and pull request to `main` and `master`, with `ECOM_PASS_ARTIFACTS=off`. Agent contract, schema, review, platform, benchmark, security, and audit checks run before the Playwright suite. `npm run quality` still runs when the test step failed. A green retry is a flake and fails the job.
 
 ## 8. How to use the stack
 

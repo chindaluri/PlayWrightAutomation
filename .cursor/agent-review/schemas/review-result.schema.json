@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lets-shop.local/schemas/review-result.schema.json",
+  "title": "Review Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mustFix", "gaps", "accept", "verdict"],
+  "properties": {
+    "mustFix": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "accept": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verdict": {
+      "enum": ["PASS", "NEEDS_WORK"]
+    }
+  }
+}

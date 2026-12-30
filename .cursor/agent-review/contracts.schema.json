@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lets-shop.local/schemas/agent-contracts.schema.json",
+  "title": "Agent Contracts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "roles"],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "pattern": "^1\\.0\\.0$"
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "kind",
+          "purpose",
+          "input",
+          "output",
+          "permissions",
+          "stopConditions",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": ["skill", "agent"]
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input": {
+            "$ref": "#/$defs/typedContract"
+          },
+          "output": {
+            "$ref": "#/$defs/typedContract"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "stopConditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "typedContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "requiredFields"],
+      "properties": {
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requiredFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

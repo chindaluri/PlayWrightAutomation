@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Workflows",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "workflows"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "workflows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["workflowId", "state", "history", "createdAt"],
+        "properties": {
+          "workflowId": { "type": "string", "minLength": 1 },
+          "approvalId": { "type": "string", "minLength": 1 },
+          "state": { "enum": ["DRAFTED", "AWAITING_APPROVAL", "APPROVED", "EXPLORING", "GENERATING", "VERIFYING", "REVIEWING", "HEALING", "READY", "BLOCKED", "FAILED"] },
+          "history": { "type": "array", "items": { "type": "object" }, "minItems": 1 },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

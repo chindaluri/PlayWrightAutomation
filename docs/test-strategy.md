@@ -100,7 +100,7 @@ Stop when the host does not answer, or when a failure is a product defect. Do no
 
 ## Environment and data
 
-There is one environment: the public Let's Shop host. There is no separate staging stack in this repo. CI is `.github/workflows/playwright.yml` on `ubuntu-latest`. It runs `npm run gates`, typechecks, runs `npm test` with `ECOM_PASS_ARTIFACTS=off`, then `npm run quality`. A flake rate above 0% fails the job. The HTML report is uploaded for 30 days. The shopper password in CI comes from the `ECOM_USER_PASSWORD` repository secret.
+There is one environment: the public Let's Shop host. There is no separate staging stack in this repo. CI is `.github/workflows/playwright.yml` on `ubuntu-latest`. It runs static gates, typechecking, agent contract/schema/review/platform checks, `npm test` with `ECOM_PASS_ARTIFACTS=off`, and `npm run quality`. A flake rate above 0% fails the job. The HTML report is uploaded for 30 days. The shopper password in CI comes from the `ECOM_USER_PASSWORD` repository secret.
 
 Passing tests record a trace locally. UI tests also record a screenshot and a video. Failures always keep those artifacts. `ECOM_PASS_ARTIFACTS=off` keeps them for failures only. API tests have no page, so they do not produce a screenshot or video.
 

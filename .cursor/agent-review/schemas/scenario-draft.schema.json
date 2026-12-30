@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lets-shop.local/schemas/scenario-draft.schema.json",
+  "title": "Scenario Draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "journey", "level", "risk", "path", "expectedResult", "alreadyCoveredBy"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]+-[0-9]+$"
+    },
+    "journey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "enum": ["ui", "api", "manual"]
+    },
+    "risk": {
+      "enum": ["critical", "high", "medium", "low"]
+    },
+    "path": {
+      "enum": ["happy", "edge", "failure"]
+    },
+    "expectedResult": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alreadyCoveredBy": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
