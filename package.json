@@ -20,6 +20,7 @@
     "agent:observe": "node scripts/agent-platform.mjs observe",
     "agent:security": "node scripts/agent-platform.mjs security-audit",
     "agent:verify-audit": "node scripts/agent-platform.mjs verify-audit",
+    "agent:orchestrator": "node scripts/agent-orchestrator.mjs",
     "typecheck": "tsc --noEmit",
     "gates": "node scripts/suite-gates.mjs",
     "show-report": "playwright show-report",
@@ -27,7 +28,7 @@
     "quality": "node scripts/quality-snapshot.mjs"
   },
   "keywords": [],
-  "author": "",
+  "author": "Chindaluri,Naveen",
   "license": "ISC",
   "devDependencies": {
     "@playwright/test": "^1.65.1",

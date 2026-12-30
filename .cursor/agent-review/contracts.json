@@ -2,6 +2,16 @@
   "contractVersion": "1.0.0",
   "roles": [
     {
+      "name": "agent-orchestrator",
+      "kind": "skill",
+      "purpose": "Coordinates repository QA agents through the governed sequential workflow.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["workflow", "current stage", "evidence"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["workflowId", "state", "completedStages", "evidence"] },
+      "permissions": ["read workflow", "advance approved workflow stages", "run verification"],
+      "stopConditions": ["missing approval", "missing evidence", "policy violation", "product defect"],
+      "evidence": ["workflow state", "stage evidence", "gate result"]
+    },
+    {
       "name": "ai-native-testing",
       "kind": "skill",
       "purpose": "Runs the governed plan, explore, generate, verify, review, and heal loop.",
@@ -190,6 +200,16 @@
       "permissions": ["read strategy", "read specs", "read test data"],
       "stopConditions": ["expected result missing", "unsupported behavior", "duplicate coverage"],
       "evidence": ["scenario table", "existing coverage"]
+    },
+    {
+      "name": "agent-orchestrator",
+      "kind": "agent",
+      "purpose": "Coordinates the sequential QA agent workflow and stops on missing approval or evidence.",
+      "input": { "schema": "agent-result.schema.json", "requiredFields": ["workflow", "current stage", "evidence"] },
+      "output": { "schema": "agent-result.schema.json", "requiredFields": ["workflowId", "state", "completedStages", "evidence"] },
+      "permissions": ["read workflow", "invoke configured agents", "run verification"],
+      "stopConditions": ["missing approval", "missing evidence", "policy violation", "product defect"],
+      "evidence": ["workflow state", "stage evidence", "gate result"]
     },
     {
       "name": "test-reviewer",

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "states": [
+    "DRAFTED",
+    "AWAITING_APPROVAL",
+    "APPROVED",
+    "EXPLORING",
+    "GENERATING",
+    "VERIFYING",
+    "REVIEWING",
+    "HEALING",
+    "READY",
+    "BLOCKED",
+    "FAILED"
+  ],
+  "sequence": [
+    "test-designer",
+    "human-approval",
+    "explore-journey",
+    "derive-tests",
+    "quality-verifier",
+    "test-reviewer"
+  ],
+  "failureSequence": [
+    "failure-analyst",
+    "suite-healer",
+    "quality-verifier",
+    "test-reviewer"
+  ],
+  "requiredEvidence": {
+    "test-designer": ["scenario table", "strategy"],
+    "human-approval": ["approval ID"],
+    "explore-journey": ["observed result", "trace"],
+    "derive-tests": ["approved scenario IDs", "diff"],
+    "quality-verifier": ["gate output", "test report"],
+    "test-reviewer": ["diff", "gate result"],
+    "failure-analyst": ["error", "retry count", "worker count"],
+    "suite-healer": ["observed cause", "patch", "focused test result"]
+  }
+}

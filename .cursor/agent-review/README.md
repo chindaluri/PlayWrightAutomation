@@ -7,7 +7,7 @@ This directory contains the repository-native review framework for AI skills and
 - `schemas/` — versioned JSON schemas for agent results, scenario drafts, reviews, and failure classifications
 - `benchmark/cases.json` — synthetic evaluation cases for safety, scope, generation, review, and failure handling
 - `benchmark/results.json` — recorded benchmark decisions produced by an independent agent execution
-- `contracts.json` — typed registry for 15 skills and 5 agents
+- `contracts.json` — typed registry for 16 skills and 6 agents
 - `approvals.json`, `runs.json`, `workflows.json` — local approval/run/workflow state
 - `policies.json`, `permissions.json`, `security.json`, `rollout.json` — declarative platform state
 - `audit.jsonl` — local hash-chained audit events
@@ -23,6 +23,8 @@ npm run agent:evaluate
 npm run agent:observe
 npm run agent:security
 npm run agent:verify-audit
+npm run agent:orchestrator -- next --id WF-1
+npm run agent:orchestrator -- verify
 ```
 
 The command reports:
@@ -45,6 +47,9 @@ npm run agent:run -- --id RUN-1 --agent test-designer --approval AP-1
 npm run agent:workflow -- --id WF-1 --state APPROVED --approval AP-1
 npm run agent:route-failure -- --classification "test defect"
 npm run agent:healing-check -- --attempt 1 --assertion-deleted false --test-hidden false
+npm run agent:orchestrator -- create --id WF-1 --requirement REQ-1
+npm run agent:orchestrator -- stage --id WF-1 --stage test-designer --evidence "scenario table,strategy"
+npm run agent:orchestrator -- next --id WF-1
 ```
 
 The platform is intentionally conservative:

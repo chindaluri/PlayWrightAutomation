@@ -77,7 +77,7 @@ The full walk-through is [docs/presentation.md](docs/presentation.md). The agent
 
 The repository includes a repository-local agent review/control-plane prototype under [.cursor/agent-review](/Users/mounika/Downloads/PlayWrightAutomation/.cursor/agent-review). It contains:
 
-- Typed contracts for 15 skills and 5 agents
+- Typed contracts for 16 skills and 6 agents
 - JSON schemas for agent artifacts
 - Approval, run, workflow, policy, permission, benchmark, security, and rollout state
 - Benchmark cases and recorded result artifacts

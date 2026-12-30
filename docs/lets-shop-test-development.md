@@ -12,7 +12,7 @@ Develop tests against the live shop. This repo is only the suite. A new test sta
 | API tests | 9 |
 | Workers | 1 |
 | Flake-rate goal | 0% |
-| Agent roles | 15 skills and 5 agents |
+| Agent roles | 16 skills and 6 agents |
 
 A person approves the scenario first. Draft the table. Wait until the named rows are approved. Then edit specs. Agents do not add a journey on their own.
 

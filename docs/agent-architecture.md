@@ -31,7 +31,7 @@ The parent skill is `.cursor/skills/ai-native-testing/SKILL.md`. Skills are the 
 
 The repository also contains a governed prototype under `.cursor/agent-review`:
 
-- 15 skills and 5 agents have typed registry contracts.
+- 16 skills and 6 agents have typed registry contracts.
 - JSON schemas validate contract and platform artifacts.
 - Approval, run, workflow, policy, permission, benchmark, security, and rollout state is persisted locally.
 - Failure routing and bounded healing have repository commands.
