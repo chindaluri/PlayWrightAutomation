@@ -4,6 +4,7 @@ description: >-
   Writes Let's Shop API tests through the shared API client. Use when the
   user asks for an API test, a contract check, login or order status codes,
   or a change under tests/api or src/api.
+user-invocable: true
 ---
 
 # API tests

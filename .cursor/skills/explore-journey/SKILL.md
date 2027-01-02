@@ -6,6 +6,7 @@ description: >-
   is the exploratory-testing and bug-reproduction skill for this repo. Use
   when the user asks to explore the product, look for unexpected behavior, or
   reproduce a UI defect.
+user-invocable: true
 ---
 
 # Explore a journey

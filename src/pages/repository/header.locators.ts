@@ -1,3 +1,4 @@
+/** Accessible locators shared by pages with the application header. */
 import { Page } from '@playwright/test';
 
 export function headerLocators(page: Page) {

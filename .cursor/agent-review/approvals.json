@@ -1,4 +1,25 @@
 {
   "schemaVersion": "1.0.0",
-  "approvals": []
+  "approvals": [
+    {
+      "approvalId": "AP-WHOLE-APP-CRITICAL-20270101",
+      "requirementId": "whole-application-e2e",
+      "scenarioIds": [
+        "APP-01",
+        "APP-04",
+        "APP-06",
+        "APP-07",
+        "APP-09",
+        "APP-12",
+        "APP-13",
+        "APP-14",
+        "APP-16"
+      ],
+      "approvedBy": "user",
+      "approvedAt": "2027-01-01T14:25:48.055Z",
+      "sourceCommit": "0c449e237361348e9332d8e8de73c8276359dc45",
+      "policyVersion": "1.0.0",
+      "approvalHash": "sha256:63e93b586216c25659baf469040bbea2f4563710be7713a14950423613878dd9"
+    }
+  ]
 }

@@ -1,3 +1,4 @@
+/** Page object for opening the login page and signing in. */
 import { Page } from '@playwright/test';
 import { env } from '../config/env';
 import { BasePage } from './base.page';

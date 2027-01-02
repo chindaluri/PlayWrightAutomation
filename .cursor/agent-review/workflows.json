@@ -1,4 +1,64 @@
 {
   "schemaVersion": "1.0.0",
-  "workflows": []
+  "workflows": [
+    {
+      "workflowId": "whole-app-e2e-20270101",
+      "requirementId": "whole-application-e2e",
+      "draftFile": "docs/whole-application-e2e-scenarios.md",
+      "state": "APPROVED",
+      "history": [
+        {
+          "state": "DRAFTED",
+          "at": "2027-01-01T14:19:29.501Z"
+        },
+        {
+          "state": "AWAITING_APPROVAL",
+          "at": "2027-01-01T14:26:03.990Z"
+        },
+        {
+          "state": "APPROVED",
+          "at": "2027-01-01T14:26:04.146Z"
+        }
+      ],
+      "stages": [
+        {
+          "name": "test-designer",
+          "status": "completed",
+          "evidence": [
+            "scenario table",
+            "strategy"
+          ],
+          "inputHash": "sha256:966d80fca283f9c266d832e1e0bc3d4ad5e9d6212065b892b1c951a9df315d66",
+          "outputHash": "sha256:cd2de61907ebbfed23277f6cbc32c04d39dd4c32ff22c2bfa8fdcd78a09710a9",
+          "at": "2027-01-01T14:19:52.233Z"
+        },
+        {
+          "name": "human-approval",
+          "status": "completed",
+          "evidence": [
+            "approval ID AP-WHOLE-APP-CRITICAL-20270101"
+          ],
+          "inputHash": "sha256:5299324ed9ebb691b511b2a98f0a17564407d2cdfff09faac2ac02b2704396f7",
+          "outputHash": "sha256:ff8c57f7a92b2aab51ff400f4e56c00abd39d6dd97c46af1080a570be84968e3",
+          "at": "2027-01-01T14:26:14.056Z"
+        }
+      ],
+      "createdAt": "2027-01-01T14:19:29.502Z",
+      "updatedAt": "2027-01-01T14:26:14.056Z",
+      "approvalId": "AP-WHOLE-APP-CRITICAL-20270101"
+    },
+    {
+      "workflowId": "234",
+      "requirementId": "evaluate api flows",
+      "state": "DRAFTED",
+      "history": [
+        {
+          "state": "DRAFTED",
+          "at": "2027-01-01T14:53:46.213Z"
+        }
+      ],
+      "stages": [],
+      "createdAt": "2027-01-01T14:53:46.214Z"
+    }
+  ]
 }

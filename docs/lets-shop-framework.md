@@ -9,7 +9,7 @@ One TypeScript suite for the shop. Specs assert. Page classes act. Locators stay
 | | |
 |---|---|
 | UI tests | 13 |
-| API tests | 9 |
+| API tests | 10 |
 | Workers | 1 |
 | Flake-rate target | 0% |
 | Agent roles | 16 skills and 6 agents |

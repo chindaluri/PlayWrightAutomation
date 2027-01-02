@@ -1,3 +1,8 @@
+/**
+ * Shared rules used by suite gates and agent-platform validation.
+ * This module checks test structure and verifies that documented test counts
+ * match the specs currently present in the repository.
+ */
 import fs from 'fs';
 import path from 'path';
 
@@ -32,10 +37,12 @@ export function issuesInFile(file, text) {
     return issues;
 }
 
+/** Counts test declarations in each Playwright project. */
 function countTestCalls(text) {
     return [...text.matchAll(/\btest\s*\(/g)].length;
 }
 
+/** Returns the current UI and API test counts. */
 export function countProjectTests(root) {
     const counts = { ui: 0, api: 0 };
     for (const project of Object.keys(counts)) {
@@ -50,12 +57,14 @@ export function countProjectTests(root) {
     return counts;
 }
 
+/** Adds a documentation mismatch when an actual count differs from expected. */
 function expectCount(issues, file, label, actual, expected) {
     if (actual !== expected) {
         issues.push(`${file}: ${label} documents ${expected}, but the suite contains ${actual}.`);
     }
 }
 
+/** Checks README and framework documentation against the real suite counts. */
 export function countDocumentationIssues(root) {
     const issues = [];
     const counts = countProjectTests(root);
@@ -91,6 +100,7 @@ export function countDocumentationIssues(root) {
     return issues;
 }
 
+/** Recursively scans src and tests for forbidden or structurally unsafe patterns. */
 export function scanSuite(root) {
     const issues = [];
     function walk(dir) {

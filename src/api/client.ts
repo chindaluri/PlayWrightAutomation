@@ -1,3 +1,7 @@
+/**
+ * Typed Playwright API client for the Let's Shop REST endpoints.
+ * Request URLs and construction live here; specs call methods and own assertions.
+ */
 import { APIRequestContext, APIResponse } from '@playwright/test';
 import { env } from '../config/env';
 import {
@@ -18,14 +22,17 @@ type CreateOrderBody = Omit<CreateOrderResponse, 'orderId'>;
 export class ApiClient {
     constructor(private readonly request: APIRequestContext) {}
 
+    /** Signs in with the configured shopper or supplied credentials. */
     login(email = env.email, password = env.password): Promise<LoginResponse> {
         return this.requireStatus<LoginResponse>(this.postLogin(email, password), 200);
     }
 
+    /** Attempts login without throwing so negative API tests can assert status/body. */
     attemptLogin(email: string, password: string): Promise<ApiResult<ApiMessage>> {
         return this.read<ApiMessage>(this.postLogin(email, password));
     }
 
+    /** Returns the catalog and throws if the API does not return HTTP 200. */
     getProducts(token: string): Promise<ProductsResponse> {
         return this.requireStatus<ProductsResponse>(
             this.request.post(this.url('/api/ecom/product/get-all-products'), {
@@ -36,6 +43,16 @@ export class ApiClient {
         );
     }
 
+    attemptGetProducts(token?: string): Promise<ApiResult<ApiMessage>> {
+        return this.read<ApiMessage>(
+            this.request.post(this.url('/api/ecom/product/get-all-products'), {
+                headers: token ? this.authHeaders(token) : { 'Content-Type': 'application/json' },
+                data: {},
+            }),
+        );
+    }
+
+    /** Returns details for one product selected by its API identifier. */
     getProductDetails(token: string, productId: string): Promise<ProductDetailsResponse> {
         return this.requireStatus<ProductDetailsResponse>(
             this.request.get(this.url(`/api/ecom/product/get-product-detail/${encodeURIComponent(productId)}`), {
@@ -45,6 +62,7 @@ export class ApiClient {
         );
     }
 
+    /** Creates an order and exposes the returned order ID separately. */
     async createOrder(token: string, productId: string, country: string): Promise<CreateOrderResponse> {
         const body = await this.requireStatus<CreateOrderBody>(this.postOrder(token, productId, country), 201);
         const orderId = body.orders[0];
@@ -54,10 +72,12 @@ export class ApiClient {
         return { ...body, orderId };
     }
 
+    /** Attempts order creation without throwing for negative contract tests. */
     attemptCreateOrder(token: string | undefined, productId: string, country: string): Promise<ApiResult<ApiMessage>> {
         return this.read<ApiMessage>(this.postOrder(token, productId, country));
     }
 
+    /** Reads the shopper's server-side cart. */
     getCart(token: string, userId: string): Promise<CartResponse> {
         return this.requireStatus<CartResponse>(
             this.request.get(this.url(`/api/ecom/user/get-cart-products/${userId}`), {
@@ -67,6 +87,7 @@ export class ApiClient {
         );
     }
 
+    /** Adds a catalog product to the shopper's server-side cart. */
     addToCart(token: string, userId: string, productId: string, productName: string): Promise<AddToCartResponse> {
         return this.requireStatus<AddToCartResponse>(
             this.request.post(this.url('/api/ecom/user/add-to-cart'), {
@@ -77,6 +98,7 @@ export class ApiClient {
         );
     }
 
+    /** Reads the customer's order history. */
     getOrdersForCustomer(token: string, userId: string): Promise<OrdersResponse> {
         return this.requireStatus<OrdersResponse>(
             this.request.get(this.url(`/api/ecom/order/get-orders-for-customer/${userId}`), {
@@ -86,6 +108,7 @@ export class ApiClient {
         );
     }
 
+    /** Reads details for a specific order ID. */
     getOrderDetails(token: string, orderId: string): Promise<OrderDetailsResponse> {
         return this.requireStatus<OrderDetailsResponse>(
             this.request.get(this.url(`/api/ecom/order/get-orders-details?id=${encodeURIComponent(orderId)}`), {
@@ -108,6 +131,7 @@ export class ApiClient {
         });
     }
 
+    /** Parses a response and throws for unexpected statuses on happy paths. */
     private async requireStatus<T>(pending: Promise<APIResponse>, expected: number): Promise<T> {
         const response = await pending;
         const result = await this.parse<T>(response);
@@ -118,6 +142,7 @@ export class ApiClient {
         return result.body;
     }
 
+    /** Parses a response without throwing so negative tests can inspect it. */
     private async read<T>(pending: Promise<APIResponse>): Promise<ApiResult<T>> {
         const response = await pending;
         return this.parse<T>(response);

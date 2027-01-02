@@ -1,12 +1,53 @@
 {
   "schemaVersion": "1.0.0",
   "controls": {
-    "credentialPrintBlocked": true,
-    "credentialCommitBlocked": true,
-    "promptOutputRedaction": true,
-    "immutableAuditLog": true,
-    "networkEgressAllowlist": true,
-    "signedApprovals": true
+    "credentialPrintBlocked": {
+      "status": "implemented",
+      "evidence": "repository-local hooks and suite rules"
+    },
+    "credentialCommitBlocked": {
+      "status": "implemented",
+      "evidence": "repository-local hooks and suite rules"
+    },
+    "promptOutputRedaction": {
+      "status": "planned",
+      "evidence": "no runtime redaction control is implemented"
+    },
+    "localAuditChain": {
+      "status": "implemented",
+      "evidence": "hash chain is verified locally"
+    },
+    "externalImmutableAuditStorage": {
+      "status": "planned",
+      "evidence": "no externally immutable audit service is configured"
+    },
+    "networkEgressAllowlist": {
+      "status": "planned",
+      "evidence": "declarations are not runtime enforcement"
+    },
+    "runtimePermissionEnforcement": {
+      "status": "planned",
+      "evidence": "permission declarations are not runtime enforcement"
+    },
+    "sandboxedExecution": {
+      "status": "planned",
+      "evidence": "agents execute in the repository process and are not sandboxed"
+    },
+    "signedApprovals": {
+      "status": "planned",
+      "evidence": "approval hashes are not cryptographic signatures"
+    }
+  },
+  "productionReadiness": {
+    "status": "blocked",
+    "blockers": [
+      "external immutable audit storage",
+      "runtime permission enforcement",
+      "sandboxed execution",
+      "signed approvals",
+      "network egress allowlist",
+      "prompt output redaction"
+    ]
   },
   "forbiddenPatterns": [
     "ECOM_USER_PASSWORD",

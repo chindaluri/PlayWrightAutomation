@@ -1,3 +1,7 @@
+/**
+ * Summarizes pass, failure, skip, and flake metrics from Playwright's JSON
+ * report and fails the quality gate when any test is flaky.
+ */
 import fs from 'fs';
 
 const file = process.env.PW_JSON_REPORT || 'test-results/results.json';

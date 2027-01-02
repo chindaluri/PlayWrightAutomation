@@ -1,3 +1,4 @@
+/** Page object for country selection, coupon entry, and order placement. */
 import { Page } from '@playwright/test';
 import { AppShell } from './base.page';
 import { OrderConfirmationPage } from './order-confirmation.page';

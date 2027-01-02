@@ -1,3 +1,8 @@
+/**
+ * Entry point for the G1 static suite gate.
+ * Scans the TypeScript suite and documentation for rules that must remain
+ * satisfied, then exits non-zero when any issue is found.
+ */
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { countDocumentationIssues, scanSuite } from './suite-rules.mjs';

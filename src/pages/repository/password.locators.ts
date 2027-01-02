@@ -1,3 +1,4 @@
+/** Accessible locators for the new-password form. */
 import { Page } from '@playwright/test';
 
 export function passwordLocators(page: Page) {

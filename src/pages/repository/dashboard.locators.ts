@@ -1,3 +1,4 @@
+/** Accessible locators for catalog products and filter controls. */
 import { Page } from '@playwright/test';
 import { copy } from '../../data/shopper';
 

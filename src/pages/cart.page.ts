@@ -1,3 +1,4 @@
+/** Page object for viewing cart contents and continuing to checkout. */
 import { Page } from '@playwright/test';
 import { AppShell } from './base.page';
 import { CheckoutPage } from './checkout.page';

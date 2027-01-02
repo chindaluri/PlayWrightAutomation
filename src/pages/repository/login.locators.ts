@@ -1,3 +1,4 @@
+/** Accessible locators for the login form and validation output. */
 import { Page } from '@playwright/test';
 
 export function loginLocators(page: Page) {

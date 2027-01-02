@@ -1,3 +1,7 @@
+/**
+ * Shared page-object foundation for Playwright interactions.
+ * BasePage provides response waiting; AppShell adds common header behavior.
+ */
 import { Page, Response } from '@playwright/test';
 import { headerLocators } from './repository/header.locators';
 import { loginLocators } from './repository/login.locators';

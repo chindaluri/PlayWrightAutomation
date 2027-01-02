@@ -6,6 +6,7 @@ description: >-
   where to start, or describes a vague QA situation that does not name a
   single skill. Use derive-tests, explore-journey, triage-failures, or
   review-agent-output directly when the request already matches them.
+user-invocable: true
 ---
 
 # Route QA work

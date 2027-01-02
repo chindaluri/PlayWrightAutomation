@@ -1,3 +1,10 @@
+/**
+ * Reviews agent skills and agents for structural and governance issues.
+ * It validates schemas and contracts, checks npm script references,
+ * inventories roles, and reports security-control declarations.
+ *
+ * With --strict, must-fix findings produce a failing exit status.
+ */
 import fs from 'fs';
 import path from 'path';
 import Ajv2020 from 'ajv/dist/2020.js';
@@ -17,6 +24,7 @@ const findings = {
     accept: [],
 };
 
+/** Recursively returns sorted Markdown files under a role directory. */
 function listMarkdown(directory) {
     if (!fs.existsSync(directory)) {
         return [];
@@ -36,6 +44,7 @@ function listMarkdown(directory) {
     return files.sort();
 }
 
+/** Reads JSON and records malformed files as review findings. */
 function readJson(relativePath) {
     const file = path.join(root, relativePath);
     try {
@@ -46,6 +55,10 @@ function readJson(relativePath) {
     }
 }
 
+const packageJson = readJson('package.json');
+const packageScripts = new Set(Object.keys(packageJson?.scripts ?? {}));
+
+/** Checks basic schema metadata and required-field declarations. */
 function checkSchema(relativePath) {
     const schema = readJson(relativePath);
     if (!schema) {
@@ -79,6 +92,7 @@ for (const schemaFile of [
     '.cursor/agent-review/schemas/approvals.schema.json',
     '.cursor/agent-review/schemas/runs.schema.json',
     '.cursor/agent-review/schemas/workflows.schema.json',
+    '.cursor/agent-review/schemas/security.schema.json',
     '.cursor/agent-review/schemas/benchmark-results.schema.json',
 ]) {
     const schema = readJson(schemaFile);
@@ -123,6 +137,61 @@ if (contractRegistry) {
         const name = file.replace(/\.md$/, '');
         if (!registered.has(name)) {
             findings.mustFix.push(`.cursor/agents/${file}: no typed agent contract`);
+        }
+    }
+}
+
+for (const directory of [skillsRoot, agentsRoot]) {
+    for (const file of listMarkdown(directory)) {
+        const absolutePath = path.join(directory, file);
+        const content = fs.readFileSync(absolutePath, 'utf8');
+        const commandReferences = content.matchAll(/npm run ([a-z0-9:_-]+)/gi);
+        for (const match of commandReferences) {
+            const script = match[1];
+            if (!packageScripts.has(script)) {
+                findings.mustFix.push(`${path.relative(root, absolutePath)}: references missing npm script ${script}`);
+            }
+        }
+    }
+}
+
+const permissions = readJson('.cursor/agent-review/permissions.json');
+if (permissions && contractRegistry) {
+    const contractedRoles = new Set(contractRegistry.roles.map(role => role.name));
+    const permissionRoles = new Set(Object.keys(permissions.roles ?? {}));
+    for (const role of contractedRoles) {
+        if (!permissionRoles.has(role)) {
+            findings.mustFix.push(`permissions.json: no permission declaration for ${role}`);
+        }
+    }
+    for (const role of permissionRoles) {
+        if (!contractedRoles.has(role)) {
+            findings.gaps.push(`permissions.json: permission declaration has no contract for ${role}`);
+        }
+    }
+}
+
+const security = readJson('.cursor/agent-review/security.json');
+if (security) {
+    const allowedStatuses = new Set(['implemented', 'planned']);
+    for (const [name, control] of Object.entries(security.controls ?? {})) {
+        if (!control || typeof control !== 'object' || !allowedStatuses.has(control.status)) {
+            findings.mustFix.push(`security.json: ${name} has invalid control maturity`);
+        }
+        if (!control.evidence || typeof control.evidence !== 'string') {
+            findings.mustFix.push(`security.json: ${name} lacks evidence`);
+        }
+    }
+    const misleadingImplemented = [
+        'promptOutputRedaction',
+        'externalImmutableAuditStorage',
+        'networkEgressAllowlist',
+        'runtimePermissionEnforcement',
+        'signedApprovals',
+    ];
+    for (const name of misleadingImplemented) {
+        if (security.controls?.[name]?.status === 'implemented') {
+            findings.mustFix.push(`security.json: ${name} is declared implemented without runtime enforcement evidence`);
         }
     }
 }

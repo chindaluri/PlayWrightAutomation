@@ -4,6 +4,7 @@ description: >-
   Chooses the next Let's Shop test from the strategy risk table. Use when
   the user asks what to test next, whether a journey is in scope, or how to
   prioritize a new story.
+user-invocable: true
 ---
 
 # Risk-based testing

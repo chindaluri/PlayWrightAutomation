@@ -1,3 +1,8 @@
+/**
+ * Converts a Playwright JSON report into a concise failure-triage report.
+ * It identifies unexpected/flaky tests and applies basic environment,
+ * shared-cart, and defect-candidate classifications.
+ */
 import fs from 'fs';
 
 const file = process.env.PW_JSON_REPORT || 'test-results/results.json';
@@ -9,6 +14,7 @@ if (!fs.existsSync(file)) {
 
 const report = JSON.parse(fs.readFileSync(file, 'utf8'));
 
+/** Recursively collects test rows and their latest error from a report suite. */
 function walk(suite, rows) {
     for (const spec of suite.specs ?? []) {
         for (const test of spec.tests ?? []) {
@@ -40,6 +46,7 @@ console.log(`Report: ${file}`);
 console.log(`Unexpected: ${unexpected.length}. Flaky: ${flaky.length}. Total tests: ${rows.length}.`);
 console.log('');
 
+/** Applies a preliminary failure classification to a test row. */
 function classify(row) {
     const message = row.error.toLowerCase();
     if (row.status === 'flaky') {

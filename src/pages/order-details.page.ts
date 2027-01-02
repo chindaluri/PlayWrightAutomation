@@ -1,3 +1,4 @@
+/** Page object for reading order ID, product, and shipping details. */
 import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import { orderDetailsLocators } from './repository/order-details.locators';

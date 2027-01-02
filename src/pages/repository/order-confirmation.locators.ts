@@ -1,3 +1,4 @@
+/** Accessible locators for order confirmation and CSV controls. */
 import { Page } from '@playwright/test';
 
 export function orderConfirmationLocators(page: Page) {

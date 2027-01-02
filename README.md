@@ -7,7 +7,7 @@ TypeScript end-to-end and API tests for the public Let's Shop client. The produc
 | Client | https://rahulshettyacademy.com/client |
 | API | https://rahulshettyacademy.com/api/ecom |
 | UI tests | 13, in `tests/ui` |
-| API tests | 9, in `tests/api` |
+| API tests | 10, in `tests/api` |
 | Browser | Desktop Chrome |
 | Workers | 1. The shopper cart is stored on the server |
 

@@ -6,6 +6,7 @@ description: >-
   skill for this repo. Use when the user supplies a story, acceptance
   criteria, a bug, or asks to turn requirements into tests. Drafts scenarios
   and waits for approval before editing specs.
+user-invocable: true
 ---
 
 # Derive tests
@@ -17,13 +18,18 @@ Planner and generator stages are defined in `docs/agent-architecture.md`.
 1. Read `docs/qa-project-context.md`, then `docs/test-strategy.md` and the existing specs in `tests/ui` and `tests/api`.
 2. Extract observable outcomes. If a criterion is not testable, say what is missing. Do not invent product behavior.
 3. Draft scenarios with the `test-designer` subagent when more than one journey is in play. Otherwise draft them yourself.
-4. Stop and show the draft. Do not add or edit specs until the user approves the list.
-5. After approval, implement only the approved rows:
+4. Write the draft to one workflow-specific Markdown file under `docs/`, for example `docs/<workflow>-scenarios.md`.
+5. Create the workflow if it does not exist: `npm run agent:orchestrator -- create --id <workflow> --requirement <requirement-id>`.
+6. Register the draft: `npm run agent:orchestrator -- stage --id <workflow> --stage test-designer --draft-file <docs/file.md> --evidence "scenario table,strategy"`.
+7. Stop and show the draft file to the user. Do not add or edit specs until the user approves the scenario IDs.
+8. Record approval with `npm run agent:approve -- --id <approval-id> --requirement <requirement-id> --scenarios <scenario-ids> --by <person> --commit <source-commit> --policy <policy-version>`.
+9. Register approval: `npm run agent:orchestrator -- stage --id <workflow> --stage human-approval --approval <approval-id> --evidence "approval ID"`.
+10. After approval, implement only the approved rows:
    - UI: locator module in `src/pages/repository`, actions on the page class, assertions in `tests/ui`.
    - API: methods on `src/api/client.ts`, types in `src/api/types.ts`, assertions in `tests/api`.
    - Strings and accounts come from `src/data/shopper.ts` and `src/config/env.ts`.
-6. Run `npm run typecheck` and the narrowest project (`npm run test:ui` or `npm run test:api`).
-7. Ask `quality-verifier` to run the gates, then `test-reviewer` to check the diff. Apply must-fix findings you agree with. Do not treat your own run as the review.
+11. Run `npm run typecheck` and the narrowest project (`npm run test:ui` or `npm run test:api`).
+12. Run `npm run gates`, ask `quality-verifier` to verify the change, then ask `test-reviewer` to check the diff. Apply must-fix findings you agree with. Do not treat your own run as the review.
 
 ## Scenario table
 

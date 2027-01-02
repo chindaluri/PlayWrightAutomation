@@ -1,3 +1,8 @@
+/**
+ * Validates the typed agent-control contracts against repository roles.
+ * Ensures every skill/agent has a contract and required input, output,
+ * permission, evidence, and stop-condition declarations.
+ */
 import fs from 'fs';
 import path from 'path';
 

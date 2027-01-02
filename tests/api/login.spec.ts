@@ -1,3 +1,4 @@
+/** API contract coverage for successful and rejected authentication. */
 import { test, expect } from '../../src/fixtures/test';
 import { copy, invalid, shopper } from '../../src/data/shopper';
 

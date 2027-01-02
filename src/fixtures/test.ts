@@ -1,3 +1,7 @@
+/**
+ * Custom Playwright fixtures shared by UI and API tests.
+ * They provide a worker-authenticated session, API client, and page objects.
+ */
 import { test as base, expect } from '@playwright/test';
 import { ApiClient } from '../api/client';
 import { LoginResponse } from '../api/types';

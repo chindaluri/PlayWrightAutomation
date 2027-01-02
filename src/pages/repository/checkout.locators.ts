@@ -1,3 +1,4 @@
+/** Accessible locators for checkout controls and messages. */
 import { Page } from '@playwright/test';
 
 function countryPattern(countryName: string): RegExp {

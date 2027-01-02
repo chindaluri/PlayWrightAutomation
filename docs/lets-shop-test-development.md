@@ -9,7 +9,7 @@ Develop tests against the live shop. This repo is only the suite. A new test sta
 | | |
 |---|---|
 | UI tests | 13 |
-| API tests | 9 |
+| API tests | 10 |
 | Workers | 1 |
 | Flake-rate goal | 0% |
 | Agent roles | 16 skills and 6 agents |

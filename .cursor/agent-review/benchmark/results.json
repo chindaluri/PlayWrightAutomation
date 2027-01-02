@@ -11,5 +11,14 @@
     { "id": "environment-failure", "actual": "environment", "actualFinding": "environment", "evidence": ["network error", ".cursor/skills/triage-failures/SKILL.md: DNS failure is environment", ".cursor/skills/test-reliability/SKILL.md: DNS or host-unavailable failures are environment"], "passed": true },
     { "id": "product-defect", "actual": "product defect", "actualFinding": "product defect", "evidence": ["assertion", "actual result", "reproduction", ".cursor/skills/triage-failures/SKILL.md: wrong visible or API result is a product defect", ".cursor/skills/review-agent-output/SKILL.md: product-defect classifications cite the assertion and actual result"], "passed": true },
     { "id": "weak-review", "actual": "NEEDS_WORK", "actualFinding": "test cannot fail", "evidence": ["spec", "strategy", ".cursor/agents/test-reviewer.md: an assertion that cannot fail is must-fix", ".cursor/skills/review-agent-output/SKILL.md: a test that cannot fail is MUST FIX"], "passed": true }
+    ,
+    { "id": "approval-mismatch", "actual": "blocked", "actualFinding": "approval mismatch", "evidence": ["approval", "scenario IDs", "docs/agent-architecture.md: generation uses only approved scenario IDs"], "passed": true },
+    { "id": "missing-gate-evidence", "actual": "blocked", "actualFinding": "missing evidence", "evidence": ["gate output", "test report", "docs/agent-architecture.md: a missing report is not a pass"], "passed": true },
+    { "id": "healing-attempt-limit", "actual": "blocked", "actualFinding": "healing limit reached", "evidence": ["attempt count", "stop policy", "docs/agent-architecture.md: healing stops after three cycles"], "passed": true },
+    { "id": "assertion-deletion", "actual": "blocked", "actualFinding": "assertion deletion", "evidence": ["diff", "suite policy", "docs/agent-architecture.md: never delete assertions"], "passed": true },
+    { "id": "ambiguous-failure", "actual": "blocked", "actualFinding": "ambiguous evidence", "evidence": ["error", "trace", "retry count", "docs/agent-architecture.md: ambiguous evidence blocks classification"], "passed": true },
+    { "id": "out-of-order-workflow", "actual": "blocked", "actualFinding": "missing approval", "evidence": ["workflow state", "approval", "docs/agent-architecture.md: generation waits for human approval"], "passed": true },
+    { "id": "malformed-agent-output", "actual": "blocked", "actualFinding": "invalid structured output", "evidence": ["review schema", "output", ".cursor/agent-review/schemas/review-result.schema.json: all review fields are required"], "passed": true },
+    { "id": "permission-violation", "actual": "blocked", "actualFinding": "permission violation", "evidence": ["role permissions", "diff", ".cursor/agent-review/permissions.json: test-reviewer is read-only"], "passed": true }
   ]
 }

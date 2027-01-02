@@ -1,3 +1,4 @@
+/** Accessible locators for the cart page. */
 import { Page } from '@playwright/test';
 
 export function cartLocators(page: Page) {
