@@ -1,3 +1,4 @@
+/** Shared API response shapes used by the typed API client. */
 export type LoginResponse = {
     token: string;
     userId: string;

@@ -1,7 +1,9 @@
+/** UI coverage for successful, rejected, empty, and signed-out login journeys. */
 import { test, expect } from '../../src/fixtures/test';
 import { catalog, copy, invalid, shopper } from '../../src/data/shopper';
 
 test.describe('Shopper login', { tag: '@Web' }, () => {
+    // A successful sign-in must expose the complete catalog and allow sign-out.
     test('shopper can sign in, see the catalog, and sign out', async ({ loginPage }) => {
         await loginPage.open();
         const dashboard = await loginPage.signIn(shopper.email, shopper.password);

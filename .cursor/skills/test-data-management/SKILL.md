@@ -4,6 +4,7 @@ description: >-
   Keeps Let's Shop test accounts, cart state, and registration data isolated.
   Use when a test needs credentials, a new shopper, order cleanup, or when
   parallel runs empty the cart.
+user-invocable: true
 ---
 
 # Test data

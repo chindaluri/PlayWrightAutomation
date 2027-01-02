@@ -2,6 +2,22 @@
 
 Eight slides. The pattern is a TypeScript Playwright suite. Let's Shop is the product this repo runs it against. The client is https://rahulshettyacademy.com/client. The API is https://rahulshettyacademy.com/api/ecom.
 
+## Agent design and skills showcase
+
+The repository's agent design is summarized in these three slides:
+
+### 1. Agent design
+
+![Bounded roles and human accountability](./agent-showcase-slides/01-agent-design.png)
+
+### 2. Agent skills
+
+![Sixteen reusable QA procedures](./agent-showcase-slides/02-agent-skills.png)
+
+### 3. Orchestrator
+
+![Sequential workflow and explicit stop conditions](./agent-showcase-slides/03-orchestrator.png)
+
 ## 1. The framework
 
 The suite is a small set of layers that stay the same when the product changes. Specs name an outcome. Everything else is a component with one job.

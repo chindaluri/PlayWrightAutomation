@@ -14,9 +14,43 @@
         "required": ["workflowId", "state", "history", "createdAt"],
         "properties": {
           "workflowId": { "type": "string", "minLength": 1 },
+          "requirementId": { "type": "string", "minLength": 1 },
           "approvalId": { "type": "string", "minLength": 1 },
+          "draftFile": { "type": "string", "pattern": "^docs/.+\\.md$" },
           "state": { "enum": ["DRAFTED", "AWAITING_APPROVAL", "APPROVED", "EXPLORING", "GENERATING", "VERIFYING", "REVIEWING", "HEALING", "READY", "BLOCKED", "FAILED"] },
-          "history": { "type": "array", "items": { "type": "object" }, "minItems": 1 },
+          "history": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["state", "at"],
+              "properties": {
+                "state": { "enum": ["DRAFTED", "AWAITING_APPROVAL", "APPROVED", "EXPLORING", "GENERATING", "VERIFYING", "REVIEWING", "HEALING", "READY", "BLOCKED", "FAILED"] },
+                "at": { "type": "string", "format": "date-time" }
+              }
+            }
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "status", "evidence", "inputHash", "outputHash", "at"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "status": { "enum": ["completed", "blocked", "failed"] },
+                "evidence": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "minItems": 1
+                },
+                "inputHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+                "outputHash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+                "at": { "type": "string", "format": "date-time" }
+              }
+            }
+          },
           "createdAt": { "type": "string", "format": "date-time" },
           "updatedAt": { "type": "string", "format": "date-time" }
         }

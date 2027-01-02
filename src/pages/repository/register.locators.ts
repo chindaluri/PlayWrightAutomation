@@ -1,3 +1,4 @@
+/** Accessible locators for registration fields and validation messages. */
 import { Page } from '@playwright/test';
 
 export function registerLocators(page: Page) {

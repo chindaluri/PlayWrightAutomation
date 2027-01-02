@@ -1,3 +1,4 @@
+/** Accessible locators for product details and add-to-cart feedback. */
 import { Page } from '@playwright/test';
 
 export function productDetailsLocators(page: Page) {

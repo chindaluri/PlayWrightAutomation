@@ -63,7 +63,8 @@ The platform is intentionally conservative:
 Current status:
 
 - Contracts, schema validation, benchmark structure, local workflow state, and local audit verification are implemented.
-- The 10 benchmark cases have recorded independent agent-execution results and pass the repository evaluator.
+- The 18 benchmark cases have recorded independent agent-execution results and pass the repository evaluator.
+- `npm run agent:production-check` reports production readiness. It intentionally fails while runtime enforcement, sandboxing, signed approvals, external immutable audit storage, and egress controls remain pending.
 - The platform is not a sandboxed agent runtime.
 - Permission declarations and rollout settings are not runtime-enforced.
 - Approval hashes and local audit hashes are not signed or externally immutable.

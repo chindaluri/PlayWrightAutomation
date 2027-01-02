@@ -1,3 +1,4 @@
+/** Accessible locators for order details. */
 import { Page } from '@playwright/test';
 
 export function orderDetailsLocators(page: Page) {

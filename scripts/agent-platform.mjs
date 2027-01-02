@@ -1,3 +1,11 @@
+/**
+ * Local agent-control-plane CLI.
+ * Records approvals, runs, workflows, evaluations, healing decisions,
+ * security checks, observability, and hash-chain audit verification.
+ *
+ * This is a repository-local prototype; it is not a production security
+ * boundary or externally immutable audit system.
+ */
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -7,23 +15,28 @@ const root = process.cwd();
 const reviewRoot = path.join(root, '.cursor', 'agent-review');
 const [command, ...args] = process.argv.slice(2);
 
+/** Reads a JSON state artifact from the agent-review directory. */
 function readJson(relativePath) {
     return JSON.parse(fs.readFileSync(path.join(reviewRoot, relativePath), 'utf8'));
 }
 
+/** Writes a formatted JSON state artifact. */
 function writeJson(relativePath, value) {
     fs.writeFileSync(path.join(reviewRoot, relativePath), `${JSON.stringify(value, null, 2)}\n`);
 }
 
+/** Reads a command-line flag and its following value. */
 function flag(name) {
     const index = args.indexOf(name);
     return index === -1 ? undefined : args[index + 1];
 }
 
+/** Produces a stable SHA-256 hash for state and audit records. */
 function hash(value) {
     return `sha256:${crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex')}`;
 }
 
+/** Appends a hash-linked event to the local audit log. */
 function appendAudit(event) {
     const auditFile = path.join(reviewRoot, 'audit.jsonl');
     const lines = fs.existsSync(auditFile)
@@ -40,6 +53,7 @@ function appendAudit(event) {
     fs.appendFileSync(auditFile, `${JSON.stringify(record)}\n`);
 }
 
+/** Validates required state files, references, and suite rules. */
 function validateState() {
     const required = ['approvals.json', 'runs.json', 'workflows.json', 'policies.json', 'permissions.json', 'evaluation.json', 'security.json', 'rollout.json'];
     const issues = [];
@@ -76,6 +90,7 @@ function validateState() {
     console.log(`Agent platform: PASS (${required.length} state files, ${approvals.approvals.length} approvals, ${runs.runs.length} runs, ${workflows.workflows.length} workflows)`);
 }
 
+/** Records a human approval and appends it to the audit log. */
 function approve() {
     const approvalId = flag('--id');
     const requirementId = flag('--requirement');
@@ -106,6 +121,7 @@ function approve() {
     console.log(`Approval recorded: ${approvalId}`);
 }
 
+/** Records the start of an agent run and its input hash. */
 function startRun() {
     const runId = flag('--id');
     const agent = flag('--agent');
@@ -136,6 +152,7 @@ function startRun() {
     console.log(`Run recorded: ${runId}`);
 }
 
+/** Records completion, blocking, or failure of an existing agent run. */
 function finishRun() {
     const runId = flag('--id');
     const status = flag('--status');
@@ -160,6 +177,7 @@ function finishRun() {
     console.log(`Run ${runId}: ${status}`);
 }
 
+/** Applies an allowed state transition to a workflow. */
 function transition() {
     const workflowId = flag('--id');
     const state = flag('--state');
@@ -209,6 +227,7 @@ function transition() {
     console.log(`Workflow ${workflowId}: ${state}`);
 }
 
+/** Compares benchmark results with expected findings and evidence thresholds. */
 function evaluate() {
     const benchmark = readJson('benchmark/cases.json');
     const resultsFile = flag('--results') ?? 'benchmark/results.json';
@@ -256,6 +275,7 @@ function evaluate() {
     console.log(`Promotion thresholds: ${JSON.stringify(thresholds)}`);
 }
 
+/** Returns the prescribed handling route for a failure classification. */
 function routeFailure() {
     const classification = flag('--classification');
     const routes = {
@@ -270,6 +290,7 @@ function routeFailure() {
     console.log(`Failure route: ${routes[classification]}`);
 }
 
+/** Enforces bounded-healing limits and forbidden repair actions. */
 function healingCheck() {
     const attempts = Number(flag('--attempt') ?? 0);
     const assertionDeleted = flag('--assertion-deleted') === 'true';
@@ -285,6 +306,7 @@ function healingCheck() {
     console.log('Healing: ALLOWED (within bounded-healing policy)');
 }
 
+/** Prints approval, run, and workflow observability counts. */
 function observe() {
     const approvals = readJson('approvals.json').approvals;
     const runs = readJson('runs.json').runs;
@@ -299,6 +321,7 @@ function observe() {
     console.log(`Ready workflows: ${workflows.filter(item => item.state === 'READY').length}`);
 }
 
+/** Checks control-plane state for forbidden sensitive or unsafe patterns. */
 function securityAudit() {
     const config = readJson('security.json');
     const forbidden = config.forbiddenPatterns;
@@ -327,6 +350,36 @@ function securityAudit() {
     console.log('Security audit: PASS');
 }
 
+/** Checks whether required controls permit production rollout. */
+function productionCheck() {
+    const config = readJson('security.json');
+    const rollout = readJson('rollout.json');
+    const required = [
+        'promptOutputRedaction',
+        'externalImmutableAuditStorage',
+        'networkEgressAllowlist',
+        'runtimePermissionEnforcement',
+        'sandboxedExecution',
+        'signedApprovals',
+    ];
+    const blockers = required.filter(name => config.controls[name]?.status !== 'implemented');
+    if (rollout.killSwitch !== false) {
+        blockers.push('kill switch is active');
+    }
+    if (rollout.mode === 'autonomous') {
+        blockers.push('autonomous rollout is not approved');
+    }
+    if (blockers.length) {
+        console.log('Production readiness: BLOCKED');
+        for (const blocker of blockers) {
+            console.log(`- ${blocker}`);
+        }
+        process.exit(1);
+    }
+    console.log('Production readiness: PASS');
+}
+
+/** Verifies that every local audit event links correctly to the previous event. */
 function verifyAudit() {
     const auditFile = path.join(reviewRoot, 'audit.jsonl');
     const lines = fs.existsSync(auditFile)
@@ -369,10 +422,12 @@ try {
         observe();
     } else if (command === 'security-audit') {
         securityAudit();
+    } else if (command === 'production-check') {
+        productionCheck();
     } else if (command === 'verify-audit') {
         verifyAudit();
     } else {
-        throw new Error('commands: validate | approve | run | workflow | evaluate | route-failure | healing-check | observe | security-audit');
+        throw new Error('commands: validate | approve | run | workflow | evaluate | route-failure | healing-check | observe | security-audit | production-check');
     }
 } catch (error) {
     console.error(error.message);

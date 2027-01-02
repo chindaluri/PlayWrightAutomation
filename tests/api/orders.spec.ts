@@ -1,7 +1,9 @@
+/** API coverage for catalog, cart, order creation/read-back, and rejected orders. */
 import { test, expect } from '../../src/fixtures/test';
 import { catalog, copy, invalid, shipping, shopper } from '../../src/data/shopper';
 
 test.describe('Orders API', { tag: '@API' }, () => {
+    // Happy-path catalog checks compare API products with the names shown to shoppers.
     test('catalog returns the products shown on the dashboard', async ({ apiClient, authSession }) => {
         const products = await apiClient.getProducts(authSession.token);
         const names = products.data.map(product => product.productName);
@@ -11,6 +13,17 @@ test.describe('Orders API', { tag: '@API' }, () => {
         }
     });
 
+    test('catalog is rejected without a token', async ({ apiClient }) => {
+        const result = await apiClient.attemptGetProducts();
+
+        expect(result.status).toBe(401);
+        expect(result.body).toEqual({
+            type: copy.accessDeniedType,
+            message: copy.accessDenied,
+        });
+    });
+
+    // Detail read-back must preserve the selected product's ID, name, and price.
     test('product detail returns the selected catalog product', async ({ apiClient, authSession }) => {
         const products = await apiClient.getProducts(authSession.token);
         const product = products.data.find(item => item.productName === shopper.productName);
@@ -25,6 +38,7 @@ test.describe('Orders API', { tag: '@API' }, () => {
         expect(details.data.productPrice).toBe(product.productPrice);
     });
 
+    // Cart writes and reads use the same authenticated shopper and product.
     test('shopper can add the catalog product and read it from the cart', async ({ apiClient, authSession }) => {
         const catalog = await apiClient.getProducts(authSession.token);
         const product = catalog.data.find(item => item.productName === shopper.productName);
@@ -41,6 +55,7 @@ test.describe('Orders API', { tag: '@API' }, () => {
         expect(cart.products.map(item => item.productName)).toContain(shopper.productName);
     });
 
+    // Create an order, find it in history, and verify its stored details.
     test('shopper can create an order and read it back', async ({ apiClient, authSession }) => {
         const catalog = await apiClient.getProducts(authSession.token);
         const product = catalog.data.find(item => item.productName === shopper.productName);
@@ -63,6 +78,7 @@ test.describe('Orders API', { tag: '@API' }, () => {
         expect(details.data.orderBy).toBe(shopper.email);
     });
 
+    // Missing authentication must be rejected rather than creating an order.
     test('create order is rejected without a token', async ({ apiClient }) => {
         const result = await apiClient.attemptCreateOrder(undefined, invalid.unknownProductId, shipping.countryName);
 
@@ -73,6 +89,7 @@ test.describe('Orders API', { tag: '@API' }, () => {
         });
     });
 
+    // An unknown product ID must be rejected with the documented API contract.
     test('create order is rejected for an unknown product', async ({ apiClient, authSession }) => {
         const result = await apiClient.attemptCreateOrder(authSession.token, invalid.unknownProductId, shipping.countryName);
 

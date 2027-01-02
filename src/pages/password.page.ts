@@ -1,3 +1,4 @@
+/** Page object for the new-password form validation flow. */
 import { Page } from '@playwright/test';
 import { env } from '../config/env';
 import { BasePage } from './base.page';

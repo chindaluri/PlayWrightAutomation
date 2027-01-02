@@ -1,3 +1,4 @@
+/** Page object for shopper registration and its validation messages. */
 import { Page } from '@playwright/test';
 import { env } from '../config/env';
 import { BasePage } from './base.page';

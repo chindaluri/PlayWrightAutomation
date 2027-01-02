@@ -1,3 +1,4 @@
+/** Centralized account, visible copy, catalog, and test-data values. */
 import { env } from '../config/env';
 
 export const shopper = {

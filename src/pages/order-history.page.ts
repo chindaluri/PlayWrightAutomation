@@ -1,3 +1,4 @@
+/** Page object for viewing and deleting orders from history. */
 import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import { OrderDetailsPage } from './order-details.page';

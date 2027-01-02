@@ -6,6 +6,7 @@ description: >-
   invented behavior. This is the ai-qa-review skill for this repo. Use after
   an agent drafts tests or findings, before those drafts are treated as
   approved, and when the user asks who owns quality.
+user-invocable: true
 ---
 
 # Review agent output

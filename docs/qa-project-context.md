@@ -54,7 +54,7 @@ None. The product source is not in this repo.
 - **Framework:** Playwright `APIRequestContext` through `src/api/client.ts`
 - **Config:** `playwright.config.ts`, project `api`
 - **Directory:** `tests/api`
-- **Count:** 9 tests
+- **Count:** 10 tests
 - **Specs:** `login.spec.ts`, `orders.spec.ts`
 - Happy-path methods throw when the status is wrong. Negative tests use `attemptLogin` and `attemptCreateOrder`.
 

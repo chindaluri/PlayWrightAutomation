@@ -1,3 +1,4 @@
+/** Page object for product detail, price, and add-to-cart actions. */
 import { Page } from '@playwright/test';
 import { AppShell } from './base.page';
 import { CartPage } from './cart.page';

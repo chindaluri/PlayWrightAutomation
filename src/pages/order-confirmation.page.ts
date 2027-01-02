@@ -1,3 +1,4 @@
+/** Page object for order confirmation, CSV control, and history navigation. */
 import { Page } from '@playwright/test';
 import { AppShell } from './base.page';
 import { OrderHistoryPage } from './order-history.page';

@@ -4,6 +4,7 @@ description: >-
   Reads and updates the Let's Shop QA project context. Use when a skill needs
   the product, stack, environments, or quality goals, or when the user asks
   to refresh the QA context after the suite or the shop changes.
+user-invocable: true
 ---
 
 # QA project context

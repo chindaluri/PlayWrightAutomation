@@ -1,3 +1,4 @@
+/** Accessible locators for order history rows and actions. */
 import { Page } from '@playwright/test';
 
 export function orderHistoryLocators(page: Page) {

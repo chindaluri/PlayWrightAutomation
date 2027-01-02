@@ -6,6 +6,7 @@ description: >-
   and heal only test defects. Use when the user asks for an agentic test
   setup, AI-written tests, risk-based coverage, failure analysis, or how
   agents should test this repo.
+user-invocable: true
 ---
 
 # AI-native testing

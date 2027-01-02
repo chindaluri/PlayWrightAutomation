@@ -1,3 +1,8 @@
+/**
+ * Validates repository-local agent control-plane JSON files against their
+ * JSON Schemas, including contracts, approvals, runs, workflows, security,
+ * and benchmark results.
+ */
 import fs from 'fs';
 import path from 'path';
 import Ajv2020 from 'ajv/dist/2020.js';
@@ -12,6 +17,7 @@ const pairs = [
     ['schemas/approvals.schema.json', 'approvals.json'],
     ['schemas/runs.schema.json', 'runs.json'],
     ['schemas/workflows.schema.json', 'workflows.json'],
+    ['schemas/security.schema.json', 'security.json'],
     ['schemas/benchmark-results.schema.json', 'benchmark/results.json'],
 ];
 

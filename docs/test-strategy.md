@@ -66,7 +66,7 @@ There is no unit project in this repo. The pyramid for this suite is the one Mik
 
 | Level | What it proves | How many |
 |-------|----------------|----------|
-| API contract | Status and body for login and for rejected orders | 4 failure tests in `tests/api` |
+| API contract | Status and body for login, rejected catalog access, and rejected orders | 5 failure tests in `tests/api` |
 | API chain | Login, catalog, product detail, cart, create order, then read that order back | 5 happy-path tests in `tests/api` |
 | UI end to end | The shopper can see the result: catalog, errors, cart, confirmation, history, register, filter | 13 tests in `tests/ui` |
 | Manual | Search, and saving a new password | The out-of-scope table |

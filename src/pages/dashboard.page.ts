@@ -1,3 +1,4 @@
+/** Page object for catalog browsing, filtering, cart actions, and product navigation. */
 import { Page } from '@playwright/test';
 import { AppShell } from './base.page';
 import { CartPage } from './cart.page';

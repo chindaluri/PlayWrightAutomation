@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lets-shop.local/schemas/security.schema.json",
+  "title": "Agent Security State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "controls", "productionReadiness", "forbiddenPatterns"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "controls": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "evidence"],
+        "properties": {
+          "status": { "enum": ["implemented", "planned"] },
+          "evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "productionReadiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "blockers"],
+      "properties": {
+        "status": { "enum": ["blocked", "ready"] },
+        "blockers": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "forbiddenPatterns": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}
